@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#1e1f22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NOVA AI</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%22-20%20-20%20240%20240%22%3E%3Crect%20x%3D%22-20%22%20y%3D%22-20%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2256%22%20fill%3D%22%23201f1c%22/%3E%3Cpath%20d%3D%22M24%2052L76%2022V148L24%20178Z%22%20fill%3D%22%238ea6c4%22/%3E%3Cpath%20d%3D%22M76%2022L176%20148L124%20178L24%2052Z%22%20fill%3D%22%23c3d2e6%22/%3E%3Cpath%20d%3D%22M124%2052L176%2022V148L124%20178Z%22%20fill%3D%22%23647c9c%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22100%22%20r%3D%2211%22%20fill%3D%22%23d9c3a0%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#111315;--side:#16191c;--card:#1c2024;--card2:#242a2f;--line:#2b3137;--tx:#eceeef;--mut:#929ba3;--ac:#8ea6c4;--ac-tx:#141a22;--soft:rgba(159,182,212,.12);--sh:0 18px 50px rgba(0,0,0,.35)}
@@ -297,7 +296,6 @@ body.vacio #alfinal{display:none}
   <div style="text-align:right;margin-top:12px"><button class="bt" id="pok">Listo</button></div>
 </dialog>
 <dialog id="pal" aria-label="Comandos"><input id="pq" placeholder="Escribe un comando…"><div id="pl"></div></dialog>
-<div id="nova-turnstile" style="position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:60"></div>
 <script>
 const I={bajar:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',rayo:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',pin:'<path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v6"/>',lapiz:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',persona:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',disco:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.300 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.300 8-3"/>',logo:'<path d="M6 18V6l12 12V6"/>',mas:'<path d="M12 5v14M5 12h14"/>',lupa:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',menu:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',tema:'<path d="M20 14.500A8 8 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>',clip:'<path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400L14 7.500"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',env:'<path d="M12 19V5M6 11l6-6 6 6"/>',alto:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',copiar:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',ok:'<path d="m5 13 4 4L19 7"/>',regen:'<path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/>',doc:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 5 5 3-3 5 5"/>',cod:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',basura:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
 const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';
@@ -339,7 +337,6 @@ const peso=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFi
 
 /* Conexión con Ollama: la respuesta llega por partes. */
 const OLLAMA='https://chloride-simile-mustiness.ngrok-free.dev';
-const TURNSTILE_SITEKEY='0x4AAAAAAGx-4ypwhVozA145';
 const LARGOS={Breve:'Responde de forma breve.',Normal:'',Detallada:'Responde con detalle y con ejemplos.'};
 async function leerAdjuntos(m){
   if(m.ctx!=null||!m.adj||!m.adj.length)return;
@@ -352,40 +349,6 @@ async function leerAdjuntos(m){
     }else partes.push('El usuario adjuntó '+a.n+', pero NOVA todavía no puede leer ese formato. Díselo.');
   }
   m.ctx=partes.join('\n\n');
-}
-/* Cloudflare Turnstile: genera un token nuevo para cada mensaje (la clave secreta solo existe en el servidor). */
-let tsWidget=null,tsEspera=null;
-function obtenerTokenTurnstile(senal){
-  return new Promise((ok,no)=>{
-    if(senal&&senal.aborted)return no(new DOMException('','AbortError'));
-    const t0=Date.now();let limite=0,hecho=false;
-    const fin=(f,v)=>{if(hecho)return;hecho=true;clearTimeout(limite);if(senal)senal.removeEventListener('abort',alAbortar);tsEspera=null;f(v)};
-    const alAbortar=()=>fin(no,new DOMException('','AbortError'));
-    if(senal)senal.addEventListener('abort',alAbortar,{once:true});
-    limite=setTimeout(()=>fin(no,new Error('turnstile: tiempo agotado')),90000);
-    const arranca=()=>{
-      if(hecho)return;
-      if(!window.turnstile){
-        if(Date.now()-t0>12000)return fin(no,new Error('turnstile: no cargó la verificación de Cloudflare'));
-        return setTimeout(arranca,150);
-      }
-      tsEspera={ok:t=>fin(ok,t),no:e=>fin(no,e)};
-      try{
-        if(tsWidget===null){
-          tsWidget=window.turnstile.render('#nova-turnstile',{
-            sitekey:TURNSTILE_SITEKEY,
-            appearance:'interaction-only',
-            execution:'execute',
-            callback:t=>{if(tsEspera)tsEspera.ok(t)},
-            'error-callback':c=>{if(tsEspera)tsEspera.no(new Error('turnstile: error '+c));return true},
-            'timeout-callback':()=>{if(tsEspera)tsEspera.no(new Error('turnstile: tiempo agotado'))}
-          });
-        }else window.turnstile.reset(tsWidget);
-        window.turnstile.execute(tsWidget);
-      }catch(e){fin(no,e)}
-    };
-    arranca();
-  });
 }
 async function generarRespuesta(mensajes,alRecibir,senal){
   const sistema=[
@@ -404,14 +367,9 @@ async function generarRespuesta(mensajes,alRecibir,senal){
       texto+=(texto?'\n\n':'')+'El usuario adjuntó archivos, pero no se pudo recuperar su contenido. Pídele que vuelva a adjuntarlos.';
     if(texto.trim()) contenido.push({role:m.r==='u'?'user':'assistant',content:texto});
   }
-  const inicioTurnstile=performance.now();
-  const turnstile_token=await obtenerTokenTurnstile(senal);
-  console.log('NOVA - Turnstile:',(performance.now()-inicioTurnstile).toFixed(0),'ms');
   const payload={
-    messages:[{role:'system',content:sistema},...contenido],
-    turnstile_token
+    messages:[{role:'system',content:sistema},...contenido]
   };
-  const inicioAPI=performance.now();
   const resp=await fetch(OLLAMA,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -421,7 +379,6 @@ async function generarRespuesta(mensajes,alRecibir,senal){
   if(!resp.ok){
     let detalle='';
     try{const j=await resp.json(),d=j.error||j.detail;detalle=typeof d==='string'?d:(d?JSON.stringify(d):'')}catch(e){}
-    if(resp.status===403)throw new Error('turnstile: '+(detalle||'verificación rechazada'));
     if(resp.status===404||/not found|model.*not found/i.test(detalle)){
       const e=new Error('modelo');e.message='modelo';throw e;
     }
@@ -430,7 +387,6 @@ async function generarRespuesta(mensajes,alRecibir,senal){
   /* El backend devuelve un JSON normal de Ollama: {"message":{"content":"..."},"done":true}.
      Por si algún día llegara en líneas (NDJSON), también se entiende ese formato. */
   const crudo=await resp.text();
-  console.log('NOVA - API completa:',(performance.now()-inicioAPI).toFixed(0),'ms');
   const datos=[];
   try{datos.push(JSON.parse(crudo))}
   catch(e){for(const fila of crudo.split('\n')){if(!fila.trim())continue;try{datos.push(JSON.parse(fila))}catch(e2){}}}
@@ -456,7 +412,6 @@ async function generarRespuesta(mensajes,alRecibir,senal){
 }
 function explicar(e){
   if(e.message==='modelo')return 'El servidor de NOVA respondió que no encontró lo pedido (404). Comprueba que la API esté activa y que el modelo qwen3:4b-instruct esté instalado en Ollama.';
-  if(/^turnstile/i.test(e.message))return 'No se pudo completar la verificación de seguridad de Cloudflare. Recarga la página e inténtalo de nuevo.';
   if(e instanceof TypeError)return 'No pude conectar con el servidor de NOVA. Puede estar apagado o reiniciándose; inténtalo de nuevo en unos minutos.';
   if(/connect|ECONNREFUSED|Failed to fetch/i.test(e.message))return 'No pude conectar con el servidor de NOVA. Puede estar apagado o reiniciándose; inténtalo de nuevo en unos minutos.';
   return 'El servidor de NOVA respondió con un error: '+e.message;
