@@ -383,7 +383,10 @@ async function generarRespuesta(mensajes,alRecibir,senal){
   if(dato.error)throw new Error(dato.error);
   const respuesta=dato.message?.content??dato.response??dato.content??dato.choices?.[0]?.message?.content;
   if(typeof respuesta!=='string'||!respuesta.trim())throw new Error('El servidor respondió, pero no devolvió texto.');
-  const visible=limpiarTrozo(respuesta,true);
+  function limpiarTrozo(texto, completo = false) {
+    if (typeof texto !== 'string') return '';
+    return texto;
+}
   if(visible)alRecibir(visible);
 
 }
