@@ -404,11 +404,14 @@ async function generarRespuesta(mensajes,alRecibir,senal){
       texto+=(texto?'\n\n':'')+'El usuario adjuntó archivos, pero no se pudo recuperar su contenido. Pídele que vuelva a adjuntarlos.';
     if(texto.trim()) contenido.push({role:m.r==='u'?'user':'assistant',content:texto});
   }
+  const inicioTurnstile=performance.now();
   const turnstile_token=await obtenerTokenTurnstile(senal);
+  console.log('NOVA - Turnstile:',(performance.now()-inicioTurnstile).toFixed(0),'ms');
   const payload={
     messages:[{role:'system',content:sistema},...contenido],
     turnstile_token
   };
+  const inicioAPI=performance.now();
   const resp=await fetch(OLLAMA,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -427,6 +430,7 @@ async function generarRespuesta(mensajes,alRecibir,senal){
   /* El backend devuelve un JSON normal de Ollama: {"message":{"content":"..."},"done":true}.
      Por si algún día llegara en líneas (NDJSON), también se entiende ese formato. */
   const crudo=await resp.text();
+  console.log('NOVA - API completa:',(performance.now()-inicioAPI).toFixed(0),'ms');
   const datos=[];
   try{datos.push(JSON.parse(crudo))}
   catch(e){for(const fila of crudo.split('\n')){if(!fila.trim())continue;try{datos.push(JSON.parse(fila))}catch(e2){}}}
