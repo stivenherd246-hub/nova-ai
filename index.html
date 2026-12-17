@@ -356,13 +356,7 @@ async function leerAdjuntos(m){
   m.ctx=partes.join('\n\n');
 }
 async function generarRespuesta(mensajes,alRecibir,senal){
-  const sistema=[
-    'Eres NOVA, un asistente de inteligencia artificial útil, claro y honesto.',
-    'Responde en español salvo que el usuario solicite otro idioma.',
-    'Responde directamente al usuario, sin explicar tu proceso. Si su mensaje tiene errores de escritura, entiende lo que quiso decir y responde a su pregunta sin corregirlo, salvo que te pida revisar su texto.',
-    cfg.instr.trim(),
-    LARGOS[cfg.largo]||''
-  ].filter(Boolean).join('\n\n');
+  const instrucciones=[cfg.instr.trim(),LARGOS[cfg.largo]||''].filter(Boolean).join('\n\n');
   const contenido=[];
   for(const m of mensajes){
     if(m.r==='u') await leerAdjuntos(m);
@@ -372,11 +366,16 @@ async function generarRespuesta(mensajes,alRecibir,senal){
       texto+=(texto?'\n\n':'')+'El usuario adjuntó archivos, pero no se pudo recuperar su contenido. Pídele que vuelva a adjuntarlos.';
     if(texto.trim()) contenido.push({role:m.r==='u'?'user':'assistant',content:texto});
   }
-  const payload={messages:[{role:'system',content:sistema},...contenido],memories:memorias};
-  const resp=await fetch(OLLAMA,{
+  // El backend aplica la personalidad oficial de NOVA y recibe la memoria del navegador.
+  // Las instrucciones personalizadas se incorporan al primer mensaje del usuario porque
+  // el backend solo acepta mensajes user/assistant enviados desde el frontend.
+  if(instrucciones && contenido.length && contenido[0].role==='user'){
+    contenido[0].content='Instrucciones adicionales para esta conversación:\n'+instrucciones+'\n\n'+contenido[0].content;
+  }
+  const resp=await fetch(OLLAMA+'/api/chat',{
     method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(payload),
+    headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
+    body:JSON.stringify({messages:contenido,memories:memorias}),
     signal:senal
   });
   if(!resp.ok){
@@ -385,23 +384,20 @@ async function generarRespuesta(mensajes,alRecibir,senal){
     throw new Error(detalle||'HTTP '+resp.status);
   }
   const dato=await resp.json();
-  if(dato.error)throw new Error(dato.error);
-  const respuesta=dato.message?.content??dato.response??dato.content??dato.choices?.[0]?.message?.content;
-  if(typeof respuesta!=='string'||!respuesta.trim())throw new Error('El servidor respondió, pero no devolvió texto.');
-  function limpiarTrozo(texto, completo = false) {
-    if (typeof texto !== 'string') return '';
-    return texto;
-}
+  if(dato.error) throw new Error(dato.error);
+  const respuesta=dato.message?.content;
+  if(typeof respuesta!=='string'||!respuesta.trim())
+    throw new Error('El servidor respondió, pero no devolvió texto.');
   alRecibir(respuesta);
-return respuesta;
-
+  return respuesta;
 }
+
 async function actualizarMemoria(mensajes,respuesta){
   if(!mensajes.length||!respuesta||!respuesta.trim())return;
   try{
     const intercambio=mensajes.slice(-2).map(m=>({role:m.r==='u'?'user':'assistant',content:m.x||''}));
     const resp=await fetch(OLLAMA+'/api/memory/extract',{
-      method:'POST',headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
       body:JSON.stringify({messages:[...intercambio,{role:'assistant',content:respuesta}],memories:memorias})
     });
     if(!resp.ok)return;
