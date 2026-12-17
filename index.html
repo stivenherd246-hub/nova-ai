@@ -332,6 +332,11 @@ const seg=(cont,ops,val,fn)=>cont.replaceChildren(...ops.map(([v,t])=>{const b=e
 const pintarLargo=()=>seg($('largo'),['Breve','Normal','Detallada'].map(v=>[v,v]),cfg.largo,v=>{cfg.largo=v;aplicar();pintarLargo()});
 try{chats=JSON.parse(localStorage.getItem(CLAVE))||[]}catch(e){}
 const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(chats))}catch(e){}};
+const CLAVE_MEMORIA='nova_memoria_v1';
+let memorias=[];
+try{memorias=JSON.parse(localStorage.getItem(CLAVE_MEMORIA))||[]}catch(e){memorias=[]}
+if(!Array.isArray(memorias))memorias=[];
+const guardarMemorias=()=>{try{localStorage.setItem(CLAVE_MEMORIA,JSON.stringify(memorias))}catch(e){avisar('No pude guardar la memoria en este navegador.')}};
 const chat=()=>chats.find(c=>c.id===actual);
 const peso=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
 
@@ -367,7 +372,7 @@ async function generarRespuesta(mensajes,alRecibir,senal){
       texto+=(texto?'\n\n':'')+'El usuario adjuntó archivos, pero no se pudo recuperar su contenido. Pídele que vuelva a adjuntarlos.';
     if(texto.trim()) contenido.push({role:m.r==='u'?'user':'assistant',content:texto});
   }
-  const payload={messages:[{role:'system',content:sistema},...contenido]};
+  const payload={messages:[{role:'system',content:sistema},...contenido],memories:memorias};
   const resp=await fetch(OLLAMA,{
     method:'POST',
     headers:{'Content-Type':'application/json'},
@@ -390,6 +395,22 @@ async function generarRespuesta(mensajes,alRecibir,senal){
   alRecibir(respuesta);
 return respuesta;
 
+}
+async function actualizarMemoria(mensajes,respuesta){
+  if(!mensajes.length||!respuesta||!respuesta.trim())return;
+  try{
+    const intercambio=mensajes.slice(-2).map(m=>({role:m.r==='u'?'user':'assistant',content:m.x||''}));
+    const resp=await fetch(OLLAMA+'/api/memory/extract',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:[...intercambio,{role:'assistant',content:respuesta}],memories:memorias})
+    });
+    if(!resp.ok)return;
+    const dato=await resp.json();
+    if(dato.ok===true&&Array.isArray(dato.memories)){
+      memorias=dato.memories.filter(x=>typeof x==='string'&&x.trim()).slice(0,40);
+      guardarMemorias();
+    }
+  }catch(e){console.warn('No se pudo actualizar la memoria de NOVA:',e)}
 }
 function explicar(e){
   if(e instanceof TypeError)return 'No pude conectar con el servidor de NOVA AI. Comprueba que el servidor esté encendido y que el enlace de conexión siga activo.';
@@ -535,6 +556,7 @@ async function responder(c){
   try{
     await generarRespuesta(previos,p=>{m.x+=p;if(!cuadro)cuadro=requestAnimationFrame(dibujar)},ctl.signal);
     if(!m.x)m.err='El modelo no devolvió texto. Prueba a regenerar.';
+    else await actualizarMemoria(previos,m.x);
   }catch(e){if(e.name!=='AbortError')m.err=explicar(e)}
   if(timer===ctl){timer=null;guardar();pintar()}else guardar();
 }
@@ -613,12 +635,24 @@ function seccion(n){
   }else if(n==='Escritura'){
     s.append(fila('Enviar con','La otra combinación salta de línea',opciones([[true,'Enter'],[false,'Ctrl+Enter']],'enter')),fila('Largo de respuesta','Cuánto se extiende NOVA',opciones([['Breve','Breve'],['Normal','Normal'],['Detallada','Detallada']],'largo')));
   }else if(n==='Modelo'){
-    s.append(fila('Modelo activo','Configurado en el servidor de NOVA AI',el('strong','','Qwen3:4B-Instruct')),fila('Conexión','Servidor remoto de NOVA AI',el('strong','','Conectado por API')));
+    s.append(fila('Modelo activo','Configurado en el servidor de NOVA AI',el('strong','','GPT-OSS 20B (Groq)')),fila('Conexión','Servidor remoto de NOVA AI',el('strong','','Conectado por API')));
   }else{
     const f=el('input');f.type='file';f.accept='.json';f.hidden=true;
     f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!Array.isArray(d)||!d.every(c=>c&&typeof c.id==='number'&&typeof c.t==='string'&&Array.isArray(c.m)&&c.m.every(m=>typeof m.x==='string'&&(m.r==='a'||Array.isArray(m.adj)))))throw 0;
       const ids=new Set(chats.map(c=>c.id));chats.push(...d.filter(c=>!ids.has(c.id)));guardar();pintar();seccion(n)}catch(e){avisar('Ese archivo no es una copia de NOVA.')}};
-    s.append(fila('Espacio usado',chats.length+' conversación(es)',el('strong','',peso(new Blob([JSON.stringify(chats)]).size))),
+    const listaMemoria=el('div');
+    const pintarMemoria=()=>{
+      listaMemoria.replaceChildren();
+      if(!memorias.length){listaMemoria.append(el('small','','Todavía no hay recuerdos guardados. NOVA irá guardando información útil de tus conversaciones.'));return}
+      memorias.forEach((recuerdo,i)=>{
+        const linea=el('div','fila'),txt=el('div','',recuerdo),b=bt('Eliminar',()=>{memorias.splice(i,1);guardarMemorias();pintarMemoria()},'peligro');
+        linea.append(txt,b);listaMemoria.append(linea);
+      });
+    };
+    pintarMemoria();
+    s.append(fila('Memoria inteligente','Recuerdos guardados en este navegador',el('strong','',String(memorias.length))),listaMemoria,
+      fila('Borrar recuerdos','Elimina toda la memoria de NOVA',(()=>{const x=bt('Borrar memoria',()=>confirmar(x,()=>{memorias=[];guardarMemorias();seccion(n)}),'peligro');return x})()),
+      fila('Espacio usado',chats.length+' conversación(es)',el('strong','',peso(new Blob([JSON.stringify(chats)]).size))),
       fila('Copia de seguridad','Guarda tu historial en un archivo',bt('Descargar',()=>bajar('NOVA historial.json',JSON.stringify(chats)))),
       fila('Restaurar','Carga una copia anterior',bt('Elegir archivo',()=>f.click())),f,
       fila('Borrar historial','No se puede deshacer',(()=>{const x=bt('Borrar todo',()=>confirmar(x,()=>{detener();chats=[];actual=null;guardar();pintar();seccion(n)}),'peligro');return x})()));
