@@ -387,7 +387,8 @@ async function generarRespuesta(mensajes,alRecibir,senal){
     if (typeof texto !== 'string') return '';
     return texto;
 }
-  if(visible)alRecibir(visible);
+  alRecibir(respuesta);
+return respuesta;
 
 }
 function explicar(e){
