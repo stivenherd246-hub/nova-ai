@@ -1,1714 +1,319 @@
-<!DOCTYPE html>
-<html lang="es" data-tema="oscuro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#101216">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>NOVA AI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%22-20%20-20%20240%20240%22%3E%3Crect%20x%3D%22-20%22%20y%3D%22-20%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2256%22%20fill%3D%22%2314161b%22/%3E%3Cpath%20d%3D%22M24%2052L76%2022V148L24%20178Z%22%20fill%3D%22%238ea6c4%22/%3E%3Cpath%20d%3D%22M76%2022L176%20148L124%20178L24%2052Z%22%20fill%3D%22%23c3d2e6%22/%3E%3Cpath%20d%3D%22M124%2052L176%2022V148L124%20178Z%22%20fill%3D%22%23647c9c%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22100%22%20r%3D%2211%22%20fill%3D%22%23d9c3a0%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0f1115;
-  --side:#14171c;
-  --card:#191d24;
-  --card2:#212630;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.15);
-  --tx:#f2f4f7;
-  --mut:#949ca8;
-  --ac:#8fb1d9;
-  --ac-tx:#0d131d;
-  --soft:rgba(143,177,217,.12);
-  --marca2:#d9c3a0;
-  --sh:0 20px 50px rgba(0,0,0,.42);
-  --glow:radial-gradient(ellipse 75% 42% at 50% -6%,rgba(143,177,217,.08),transparent 72%);
-  --font-ui:"Plus Jakarta Sans","Segoe UI Variable",system-ui,sans-serif;
-  --font-body:"DM Sans","Segoe UI Variable",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
-}
-[data-tema=claro]{
-  --bg:#f8f8f6;
-  --side:#f0efe9;
-  --card:#ffffff;
-  --card2:#e8e7e0;
-  --line:rgba(15,23,42,.09);
-  --line-strong:rgba(15,23,42,.18);
-  --tx:#181a1f;
-  --mut:#636a75;
-  --ac:#18588c;
-  --ac-tx:#ffffff;
-  --soft:rgba(24,88,140,.08);
-  --marca2:#7a5f2e;
-  --sh:0 16px 36px rgba(15,23,42,.08);
-  --glow:radial-gradient(ellipse 75% 42% at 50% -6%,rgba(24,88,140,.06),transparent 72%);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{
-  font:15px/1.62 var(--font-body);
-  background:var(--bg);
-  background-image:var(--glow);
-  color:var(--tx);
-  height:100vh;
-  height:100dvh;
-  display:flex;
-  overflow:hidden;
-  -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-  -webkit-text-size-adjust:100%;
-  overscroll-behavior:none;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
-}
-button,input,textarea{font:inherit;color:inherit}
-button{
-  background:none;
-  border:0;
-  cursor:pointer;
-  border-radius:10px;
-  transition:background .16s cubic-bezier(.16,1,.3,1),border-color .16s,opacity .16s,transform .16s cubic-bezier(.16,1,.3,1),color .16s;
-}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mk{width:30px;height:30px;stroke:none;flex:none}
-.mk path{stroke-linecap:round}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Cookie check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
 
-/* Icon Buttons */
-.ib{
-  width:36px;
-  height:36px;
-  display:grid;
-  place-items:center;
-  color:var(--mut);
-  border-radius:10px;
-}
-.ib:hover{background:var(--card2);color:var(--tx)}
+      body {
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        background: light-dark(#F8F8F7, #191919);
+        color: light-dark(#1f1f1f, #e3e3e3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
 
-/* Collapsible Sidebar */
-aside{
-  width:280px;
-  flex:none;
-  background:var(--side);
-  border-right:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  padding:16px 12px 14px;
-  gap:12px;
-  transition:margin-left .22s cubic-bezier(.16,1,.3,1);
-}
-body.cerrada aside{margin-left:-280px}
-.marca{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:4px 6px 2px;
-  font-family:var(--font-ui);
-}
-.nom{
-  font-size:18px;
-  font-weight:700;
-  letter-spacing:-.015em;
-  white-space:nowrap;
-}
-.nom em{
-  font-style:normal;
-  font-weight:400;
-  color:var(--marca2);
-  letter-spacing:.03em;
-}
-.nuevo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 13px;
-  border:1px solid var(--line-strong);
-  background:var(--card);
-  font-family:var(--font-ui);
-  font-size:13.5px;
-  font-weight:600;
-  border-radius:12px;
-}
-.nuevo:hover{border-color:var(--ac);background:var(--soft)}
-.buscar{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 11px;
-  border-radius:10px;
-  background:var(--bg);
-  border:1px solid var(--line);
-  color:var(--mut);
-  font-size:13.5px;
-}
-.buscar:focus-within{border-color:var(--ac);color:var(--tx)}
-.buscar input{background:none;border:0;outline:0;width:100%;color:var(--tx)}
-.buscar input::placeholder{color:var(--mut)}
-#historial{flex:1;overflow-y:auto;padding-right:2px}
-#historial::-webkit-scrollbar,#zona::-webkit-scrollbar,#vista::-webkit-scrollbar{width:6px}
-#historial::-webkit-scrollbar-thumb,#zona::-webkit-scrollbar-thumb,#vista::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}
-#historial h4{
-  font-family:var(--font-ui);
-  font-size:12px;
-  color:var(--mut);
-  font-weight:600;
-  padding:14px 9px 6px;
-}
-.item{
-  display:flex;
-  align-items:center;
-  border-radius:10px;
-  gap:2px;
-  margin-bottom:2px;
-}
-.item:hover,.item.on{background:var(--card2)}
-.item.on>button:first-child{color:var(--tx);font-weight:600}
-.item>button:first-child{
-  flex:1;
-  text-align:left;
-  padding:8px 10px;
-  font-size:13.5px;
-  color:var(--tx);
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-.item .ib{display:none;width:28px;height:28px;opacity:.75}
-.item:hover .ib,.item:focus-within .ib{display:grid;opacity:.9}
-.item .ib.fija{display:grid;opacity:.55}
-.item:hover .ib.fija{opacity:.95}
-.item .ib.seguro{width:auto;padding:0 8px;font-size:12px;color:#ef7670;opacity:1}
-.edit{
-  flex:1;
-  min-width:0;
-  background:var(--bg);
-  border:1px solid var(--ac);
-  border-radius:8px;
-  padding:6px 9px;
-  font-size:13.5px;
-}
-#historial .item.elim{
-  position:relative;
-  overflow:hidden;
-  height:36px;
-  padding:0 6px 0 10px;
-  justify-content:space-between;
-  gap:8px;
-  border:1px dashed var(--line-strong);
-  background:transparent;
-  color:var(--mut);
-  font-size:12.5px;
-  transition:height .25s,opacity .25s,margin .25s;
-}
-#historial .item.elim span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#historial .item.elim button{
-  flex:none;
-  color:var(--ac);
-  font-weight:700;
-  padding:4px 8px;
-  border-radius:7px;
-}
-#historial .item.elim button:hover{background:var(--soft)}
-#historial .item.elim i{
-  position:absolute;
-  left:0;
-  bottom:0;
-  height:2px;
-  width:100%;
-  background:var(--ac);
-  opacity:.8;
-  transform-origin:left;
-  animation:drena 7s linear forwards;
-}
-#historial .item.elim.sale{height:0;opacity:0;border-width:0;margin:0}
-@keyframes drena{to{transform:scaleX(0)}}
+      .container {
+        background: light-dark(#FFFFFF, #1F1F1F);
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        max-width: min(80%, 500px);
+        width: 100%;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
 
-.pie{
-  border-top:1px solid var(--line);
-  padding-top:10px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.pie button{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  width:100%;
-  padding:8px 9px;
-  font-size:13.5px;
-  border-radius:10px;
-}
-.pie button:hover{background:var(--card2)}
-.avatar{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  background:var(--ac);
-  color:var(--ac-tx);
-  display:grid;
-  place-items:center;
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:13px;
-  flex:none;
-  overflow:hidden;
-}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.pie small{display:block;color:var(--mut);font-size:11.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
-.pie #cuenta div:last-child{text-align:left;min-width:0;flex:1}
-.pie #cn{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      h1 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
 
-/* Official Google Sign-In Material Button */
-.gsi-material-button{
-  -moz-user-select:none;
-  -webkit-user-select:none;
-  user-select:none;
-  background-color:#ffffff;
-  border:1px solid #747775;
-  border-radius:20px;
-  color:#1f1f1f;
-  cursor:pointer;
-  font-family:"Plus Jakarta Sans",Roboto,arial,sans-serif;
-  font-size:13px;
-  font-weight:600;
-  height:36px;
-  letter-spacing:.01em;
-  outline:none;
-  overflow:hidden;
-  padding:0 14px 0 10px;
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  white-space:nowrap;
-  flex:none;
-}
-.gsi-material-button:hover{background-color:#f4f6f9;border-color:#5f6368}
-.gsi-material-button:disabled{opacity:.55;cursor:default}
-.gsi-material-button .gsi-material-button-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none}
-.gsi-material-button .gsi-material-button-icon svg{width:18px;height:18px;stroke:none;fill:none}
-.gsi-material-button.compact{height:34px;padding:0 12px 0 9px;font-size:12.5px}
-.auth-pill-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:4px 10px 4px 4px;
-  border:1px solid var(--line);
-  background:var(--card);
-  border-radius:99px;
-  font-size:12.5px;
-  font-weight:500;
-  max-width:210px;
-  white-space:nowrap;
-}
-.auth-pill-btn:hover{border-color:var(--ac);background:var(--card2)}
-.auth-pill-btn .avatar{width:26px;height:26px;font-size:11px}
-.auth-pill-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      p {
+        font-size: 14px;
+        color: light-dark(#2B2D31, #D4D4D4);
+        line-height: 21px;
+        margin: 0 0 1.5rem 0;
+      }
 
-/* Main Workspace & Three-Zone Header */
-main{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  position:relative;
-}
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  padding:12px 20px;
-  border-bottom:1px solid var(--line);
-  background:transparent;
-  min-height:58px;
-}
-.hdr-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-#titulo{
-  font-family:var(--font-ui);
-  font-size:14.5px;
-  font-weight:600;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-.hdr-right{display:flex;align-items:center;gap:6px;flex:none}
-.chip{display:none}
-body.vacio header{border-bottom-color:transparent}
-body.vacio header #titulo,body.vacio #exportar,body.vacio #cmd{visibility:hidden;pointer-events:none}
+      .icon {
+        margin-bottom: 1rem;
+        line-height: 0;
+      }
 
-/* Chat Area & Hero */
-#zona{flex:1;overflow-y:auto;padding:24px 20px}
-.col{max-width:800px;margin:0 auto;width:100%}
-body.vacio main{justify-content:space-between}
-body.vacio #zona{display:flex;align-items:center;padding:12px 20px}
-.inicio{
-  padding:2vh 0 1vh;
-  max-width:720px;
-  margin:0 auto;
-  width:100%;
-  text-align:center;
-}
-.inicio>.mk{
-  width:64px;
-  height:64px;
-  margin:0 auto 18px;
-  display:block;
-}
-.inicio>.mk path,.inicio>.mk circle{animation:arma .65s cubic-bezier(.2,.7,.2,1) both}
-.inicio>.mk path:nth-of-type(2){animation-delay:.1s}
-.inicio>.mk path:nth-of-type(3){animation-delay:.2s}
-.inicio>.mk circle{animation-delay:.4s}
-@keyframes arma{from{opacity:0;transform:translateY(8px)}}
-.inicio h1{
-  font-family:var(--font-ui);
-  font-size:clamp(28px,4vw,40px);
-  line-height:1.18;
-  letter-spacing:-.025em;
-  font-weight:700;
-  text-wrap:balance;
-}
-.inicio h1 .pal{display:inline-block;animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes sube{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
-.inicio-sub{
-  margin-top:8px;
-  color:var(--mut);
-  font-size:14.5px;
-}
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 2rem;
+      }
 
-/* Mode Selector + Suggested Prompt Cards */
-.modos{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:6px;
-  margin:24px 0 16px;
-  border-bottom:1px solid var(--line);
-  padding-bottom:10px;
-}
-.modos button{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:7px 14px;
-  font-family:var(--font-ui);
-  font-size:13px;
-  font-weight:600;
-  color:var(--mut);
-  border-radius:9px;
-  white-space:nowrap;
-}
-.modos button:hover{color:var(--tx);background:var(--card)}
-.modos button[aria-pressed=true]{
-  background:var(--soft);
-  color:var(--tx);
-  border:1px solid var(--ac);
-}
-.ideas{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  text-align:left;
-}
-.ideas button{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:12px;
-  padding:14px 15px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:13px;
-  text-align:left;
-  font-size:13.5px;
-  line-height:1.45;
-  color:var(--tx);
-}
-.ideas button:hover{
-  border-color:var(--ac);
-  background:var(--card2);
-  transform:translateY(-1px);
-}
-.ideas svg{color:var(--ac);width:16px;height:16px;align-self:flex-end}
+      button {
+        background-color: light-dark(#fff, #323232);
+        color: light-dark(#2B2D31, #FCFCFC);
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 21px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 400;
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        width: 100%;
+      }
 
-/* Messages */
-.msg{margin-bottom:28px;animation:ent .18s cubic-bezier(.16,1,.3,1)}
-@keyframes ent{from{opacity:0;transform:translateY(6px)}}
-.msg.u{display:flex;flex-direction:column;align-items:flex-end}
-.burbuja{
-  background:var(--card2);
-  border:1px solid var(--line);
-  padding:12px 16px;
-  border-radius:18px 18px 4px 18px;
-  max-width:min(85%,620px);
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.quien{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:13px;
-  margin-bottom:8px;
-  letter-spacing:.01em;
-}
-.quien .mk{width:24px;height:24px}
-.pensando .quien .mk{animation:late 1.1s ease-in-out infinite}
-@keyframes late{50%{transform:translateY(-3px)}}
-.resp{
-  overflow-wrap:anywhere;
-  max-width:74ch;
-  line-height:1.68;
-}
-.resp>*+*{margin-top:12px}
-.resp h2,.resp h3,.resp h4,.resp h5{
-  font-family:var(--font-ui);
-  font-size:1.08em;
-  font-weight:700;
-  margin-top:20px;
-}
-.resp ul,.resp ol{padding-left:22px}
-.resp li+li{margin-top:6px}
-.resp li>ul,.resp li>ol{margin-top:6px}
-.resp a{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
-.resp code{
-  font:13px/1.55 var(--font-mono);
-  background:var(--card2);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:1px 6px;
-}
-.resp blockquote{
-  border:1px solid var(--line);
-  background:var(--card);
-  border-radius:10px;
-  padding:11px 15px;
-  color:var(--mut);
-}
-.resp blockquote>*+*{margin-top:8px}
-.resp hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-.codigo{
-  background:#101216;
-  color:#e7eaf0;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:12px;
-  overflow:hidden;
-}
-.codigo>div{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:7px 14px;
-  font-family:var(--font-mono);
-  font-size:11.5px;
-  color:#9aa3b2;
-  background:rgba(255,255,255,.03);
-  border-bottom:1px solid rgba(255,255,255,.07);
-}
-.codigo>div button{
-  padding:3px 9px;
-  border-radius:6px;
-  border:1px solid rgba(255,255,255,.14);
-  font-family:var(--font-ui);
-  font-size:11.5px;
-  color:#e7eaf0;
-}
-.codigo>div button:hover{background:rgba(255,255,255,.08)}
-.codigo pre{padding:12px 14px;overflow:auto;font:13px/1.6 var(--font-mono)}
-.codigo code{background:none;border:0;padding:0}
-.codigo .c-com{color:#6f7887;font-style:italic}
-.codigo .c-str{color:#9ad3a6}
-.codigo .c-kw{color:#b6aaf2}
-.codigo .c-num{color:#e2b887}
-.tabla{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:13.5px}
-th{background:var(--card2);font-family:var(--font-ui);font-weight:600}
-tr:last-child td{border-bottom:0}
-.acc{display:flex;gap:3px;margin-top:6px}
-.piensa{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
-.piensa span{margin-left:4px}
-.piensa i{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:punto 1.2s infinite}
-.piensa i:nth-child(2){animation-delay:.16s}
-.piensa i:nth-child(3){animation-delay:.32s}
-@keyframes punto{0%,70%,100%{opacity:.25}35%{opacity:1}}
-.error{
-  background:rgba(232,119,111,.11);
-  border:1px solid rgba(232,119,111,.35);
-  color:#f5a39d;
-  border-radius:11px;
-  padding:10px 14px;
-  margin-top:10px;
-  font-size:13.5px;
-}
-[data-tema=claro] .error{color:#a1231b}
+      button:hover {
+        background-color: light-dark(#EAEAEB, #424242);
+      }
 
-.edita{width:min(100%,620px);display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.edita textarea{
-  width:100%;
-  resize:none;
-  background:var(--card2);
-  color:var(--tx);
-  border:1px solid var(--line-strong);
-  border-radius:12px;
-  padding:10px 14px;
-  line-height:1.5;
-  max-height:40vh;
-}
-.edita div{display:flex;gap:8px}
-.edita button{padding:7px 14px;border-radius:9px;border:1px solid var(--line-strong);background:var(--card2);font-size:13px;font-weight:500}
-.edita button.ok{background:var(--ac);color:var(--ac-tx);border-color:transparent;font-weight:600}
+      .hidden {
+        display: none;
+      }
 
-/* Attachment Chips */
-.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.fichas:empty{display:none}
-.ficha{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:var(--card2);
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:5px 7px;
-  max-width:250px;
-}
-.ficha>button:first-child{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
-.tipo{
-  width:34px;
-  height:34px;
-  border-radius:8px;
-  background:var(--soft);
-  color:var(--ac);
-  display:grid;
-  place-items:center;
-  font-family:var(--font-mono);
-  font-size:10px;
-  font-weight:700;
-  object-fit:cover;
-  flex:none;
-}
-.ficha small{display:block;color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
-.ficha strong{display:block;font-size:12.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:148px}
+      /* Loading Spinner Animation */
+      .spinner {
+        margin: 0 auto 1.5rem auto;
+        width: 40px;
+        height: 40px;
+        border: 4px solid light-dark(#f0f0f0, #262626);
+        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
 
-/* Composer Footer */
-footer{
-  padding:6px 20px calc(14px + env(safe-area-inset-bottom));
-  position:relative;
-}
-body.vacio footer{padding-bottom:6vh}
-body.vacio footer .col{max-width:720px}
-.caja{
-  background:var(--card);
-  border:1px solid var(--line-strong);
-  border-radius:18px;
-  padding:10px 12px;
-  box-shadow:var(--sh);
-  transition:border-color .16s,box-shadow .16s;
-}
-.caja:focus-within,.caja.soltar{border-color:var(--ac)}
-textarea{
-  width:100%;
-  background:none;
-  border:0;
-  outline:0;
-  resize:none;
-  max-height:190px;
-  padding:6px 6px 10px;
-  line-height:1.55;
-}
-textarea::placeholder{color:var(--mut)}
-.barra{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.barra-left{display:flex;align-items:center;gap:6px;min-width:0}
-.seg{
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-  padding:3px;
-  border-radius:10px;
-  background:var(--side);
-  border:1px solid var(--line);
-}
-.seg button{
-  font-family:var(--font-ui);
-  font-size:12px;
-  font-weight:500;
-  padding:4px 10px;
-  border-radius:7px;
-  color:var(--mut);
-  white-space:nowrap;
-}
-.seg button:hover{color:var(--tx)}
-.seg button[aria-pressed=true]{
-  background:var(--card2);
-  color:var(--tx);
-  font-weight:600;
-}
-#enviar{
-  background:var(--ac);
-  color:var(--ac-tx);
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  flex:none;
-}
-#enviar:hover:not(:disabled){opacity:.9}
-#enviar:disabled{opacity:.32;cursor:default}
+      .logo {
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto 2rem auto;
+      }
 
-#alfinal{
-  position:absolute;
-  left:50%;
-  top:-48px;
-  transform:translate(-50%,6px);
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  border:1px solid var(--line-strong);
-  background:var(--card2);
-  color:var(--tx);
-  display:grid;
-  place-items:center;
-  box-shadow:var(--sh);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .18s,transform .18s;
-  z-index:5;
-}
-#alfinal.ver{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-body.vacio #alfinal{display:none}
+      .logo.hidden {
+        display: none;
+      }
 
-/* Preview Drawer */
-#panel{
-  width:340px;
-  flex:none;
-  border-left:1px solid var(--line);
-  background:var(--side);
-  display:none;
-  flex-direction:column;
-}
-#panel.ver{display:flex}
-#panel header{justify-content:space-between;padding:12px 16px}
-#vista{padding:16px;overflow:auto;flex:1}
-#vista h3{font-family:var(--font-ui);font-size:15px;margin-bottom:2px}
-#vista p{font-size:13px;color:var(--mut);margin-bottom:12px}
-#vista img,#vista video,#vista audio{max-width:100%;border-radius:10px}
-#vista iframe{width:100%;height:70vh;border:0;border-radius:10px}
-#vista pre{font:12px/1.55 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:10px}
-
-/* Modals */
-dialog{
-  margin:auto;
-  width:min(460px,92vw);
-  background:var(--card);
-  color:var(--tx);
-  border:1px solid var(--line-strong);
-  border-radius:18px;
-  padding:22px;
-  box-shadow:var(--sh);
-}
-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
-.fila{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
-.fila:last-of-type{border-bottom:0}
-.fila small{display:block;color:var(--mut);font-size:12.5px}
-.fila strong{font-variant-numeric:tabular-nums}
-.bt{
-  border:1px solid var(--line-strong);
-  background:var(--card2);
-  padding:7px 14px;
-  font-size:13px;
-  font-weight:600;
-  border-radius:9px;
-  white-space:nowrap;
-}
-.bt:hover{border-color:var(--ac)}
-.bt.primario{background:var(--ac);color:var(--ac-tx);border-color:transparent}
-.peligro{color:#ef7670;border-color:rgba(239,118,112,.3)}
-dialog#dlg{width:min(740px,94vw);height:min(530px,88vh);padding:0;overflow:hidden}
-#dlg[open]{display:flex}
-.tabs{
-  width:205px;
-  flex:none;
-  background:var(--side);
-  border-right:1px solid var(--line);
-  padding:16px 10px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.tabs h3{font-family:var(--font-ui);padding:0 10px 12px;font-size:16px}
-.tabs button{display:flex;gap:10px;align-items:center;padding:9px 11px;text-align:left;color:var(--mut);font-size:13.5px;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--soft);color:var(--tx);font-weight:600}
-.hoja{flex:1;overflow:auto;padding:18px 22px;min-width:0}
-.hoja .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.hoja .top h3{font-family:var(--font-ui);font-size:17px}
-.col2{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
-.col2 small{color:var(--mut);font-weight:400}
-.col2 input[type=text],.col2 textarea{
-  width:100%;
-  background:var(--bg);
-  border:1px solid var(--line-strong);
-  border-radius:10px;
-  padding:9px 12px;
-  margin-top:8px;
-}
-.punto{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
-.punto[aria-pressed=true]{border-color:var(--tx);transform:scale(1.08)}
-
-#perfil{width:min(440px,92vw)}
-.perfil-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
-#perfil .avatar{width:64px;height:64px;font-size:24px;margin-bottom:10px}
-.perfil-email{font-size:12.5px;color:var(--mut);margin-top:2px}
-#perfil input{width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;padding:9px 12px;margin:8px 0 4px}
-.google-box{
-  margin:12px 0;
-  padding:14px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:var(--side);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  text-align:center;
-}
-.google-box p{font-size:12.5px;color:var(--mut);line-height:1.45}
-.cuenta-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.nota{text-align:center;font-size:12px;color:var(--mut);margin-top:10px}
-
-#pal{width:min(520px,92vw);margin-top:12vh;padding:10px}
-#pal input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);outline:0;padding:8px 10px 12px}
-#pal button{display:flex;gap:11px;align-items:center;width:100%;padding:10px;text-align:left;font-size:14px}
-#pal button:hover,#pal button:focus-visible{background:var(--soft)}
-
-.aviso{
-  position:fixed;
-  left:50%;
-  bottom:96px;
-  transform:translateX(-50%);
-  background:var(--card2);
-  border:1px solid var(--line-strong);
-  box-shadow:var(--sh);
-  padding:9px 16px;
-  border-radius:11px;
-  font-size:13px;
-  z-index:20;
-}
-#velo{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-@media(max-width:1024px){
-  #panel{position:fixed;inset:0 0 0 auto;width:min(360px,100%);z-index:15;box-shadow:var(--sh)}
-  .ideas{grid-template-columns:1fr}
-}
-@media(max-width:768px){
-  aside{
-    position:fixed;
-    inset:0 auto 0 0;
-    z-index:14;
-    padding-top:calc(16px + env(safe-area-inset-top));
-    padding-bottom:calc(14px + env(safe-area-inset-bottom));
-    padding-left:calc(12px + env(safe-area-inset-left));
-  }
-  body:not(.cerrada) #velo{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:13}
-  .item .ib{display:grid;opacity:.85}
-  header{padding:10px 12px}
-  #dlg[open]{flex-direction:column}
-  .tabs{width:auto;flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .tabs h3{display:none}
-  .tabs button span{display:none}
-  .gsi-material-button.compact span.gsi-material-button-contents{display:none}
-  .gsi-material-button.compact{padding:0;width:36px;height:36px;border-radius:50%}
-  .barra-left .seg button{padding:4px 8px;font-size:11.5px}
-}
-@media(pointer:coarse){
-  textarea,input,#dlg textarea,#dlg input,#perfil input,#pal input{font-size:16px!important}
-  .ib,#enviar{min-width:44px;min-height:44px}
-  .item .ib{min-width:36px;min-height:36px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
-<body>
-<aside>
-  <div class="marca">
-    <svg class="mk" viewBox="14 14 172 172" aria-hidden="true">
-      <path d="M24 52L76 22V148L24 178Z" fill="#8ea6c4"/>
-      <path d="M76 22L176 148L124 178L24 52Z" fill="#c3d2e6"/>
-      <path d="M124 52L176 22V148L124 178Z" fill="#647c9c"/>
-      <circle cx="150" cy="100" r="11" fill="#d9c3a0"/>
-    </svg>
-    <span class="nom">Nova <em>AI</em></span>
-  </div>
-  <button class="nuevo" id="nuevo"><i data-i="mas"></i>Nueva conversación</button>
-  <label class="buscar"><i data-i="lupa"></i><input id="q" placeholder="Buscar en el historial" aria-label="Buscar en el historial"></label>
-  <nav id="historial" aria-label="Historial de conversaciones"></nav>
-  <div class="pie">
-    <button id="cuenta" type="button">
-      <div class="avatar" id="av"></div>
-      <div>
-        <span id="cn"></span>
-        <small id="ce">Conectar cuenta de Google</small>
-      </div>
-    </button>
-    <button id="ajustes" type="button"><i data-i="ajustes"></i>Configuración</button>
-  </div>
-</aside>
-<div id="velo"></div>
-<main>
-  <header>
-    <div class="hdr-left">
-      <button class="ib" id="menu" aria-label="Alternar barra lateral" title="Barra lateral (Ctrl+B)" data-i="menu"></button>
-      <div id="titulo"></div>
-    </div>
-    <div class="hdr-right">
-      <div id="google-hdr-slot"></div>
-      <button class="ib" id="exportar" aria-label="Exportar conversación" title="Exportar conversación" data-i="bajar"></button>
-      <button class="ib" id="cmd" aria-label="Comandos (Ctrl+K)" title="Comandos (Ctrl+K)" data-i="rayo"></button>
-      <button class="ib" id="tema" aria-label="Cambiar tema" title="Cambiar tema" data-i="tema"></button>
-    </div>
-  </header>
-  <section id="zona"><div class="col" id="chat"></div></section>
-  <footer>
-    <button id="alfinal" type="button" aria-label="Ir al último mensaje" title="Ir al último mensaje">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </button>
-    <div class="col">
-      <div class="caja" id="caja">
-        <div class="fichas" id="pend"></div>
-        <textarea id="texto" rows="1" placeholder="Escribe a NOVA o arrastra archivos aquí" aria-label="Mensaje"></textarea>
-        <div class="barra">
-          <div class="barra-left">
-            <button class="ib" id="clip" type="button" aria-label="Adjuntar archivos" title="Adjuntar archivos" data-i="clip"></button>
-            <input type="file" id="file" multiple hidden>
-            <div class="seg" id="largo" aria-label="Extensión de respuesta"></div>
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="logo"
+        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
+        alt="AI Studio Logo"
+        width="256"
+        height="256"
+      />
+      <div class="spinner"></div>
+      <div id="error-ui" class="hidden">
+        <div class="icon">
+          <svg
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="48px"
+            height="48px"
+            fill="#D73A49"
+          >
+            <path
+              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
+            />
+          </svg>
+        </div>
+        <div id="stepOne" class="text-container">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
           </div>
-          <button id="enviar" type="button" aria-label="Enviar"></button>
+        </div>
+        <div id="stepTwo" class="text-container hidden">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
+          </div>
+        </div>
+        <div id="stepThree" class="text-container hidden">
+          <h1>Almost there!</h1>
+          <p>
+            Grant permission for the required security cookie below.
+          </p>
+          <div class="button-container">
+            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
-</main>
-<div id="panel">
-  <header><strong id="pnom">Vista previa</strong><button class="ib" id="pcerrar" aria-label="Cerrar vista previa" data-i="x"></button></header>
-  <div id="vista"></div>
-</div>
-<dialog id="dlg" aria-label="Configuración">
-  <div class="tabs" id="tabs"></div>
-  <div class="hoja">
-    <div class="top"><h3 id="stit"></h3><button class="ib" id="cerrar" aria-label="Cerrar configuración" data-i="x"></button></div>
-    <div id="sec"></div>
-  </div>
-</dialog>
-<dialog id="perfil" aria-label="Cuenta y Perfil">
-  <div class="perfil-hero">
-    <div class="avatar" id="av2"></div>
-    <strong id="perfil-gname">Perfil local de NOVA AI</strong>
-    <div class="perfil-email" id="perfil-gemail">Inicia sesión con Google para personalizar tu cuenta</div>
-  </div>
-  <div class="google-box" id="google-modal-box"></div>
-  <label style="font-size:13px;font-weight:600;display:block;margin-top:10px">Nombre visible en el saludo<input id="pn" maxlength="30" placeholder="Escribe tu nombre"></label>
-  <div class="fila"><div>Conversaciones<small>Guardadas en este navegador</small></div><strong id="pc"></strong></div>
-  <div class="fila"><div>Mensajes enviados<small>En las conversaciones guardadas</small></div><strong id="pm"></strong></div>
-  <div class="cuenta-acc" id="perfil-acc-anchor"></div>
-  <p class="nota">Tus conversaciones siguen guardándose localmente en este navegador con respaldo en IndexedDB.</p>
-  <div style="text-align:right;margin-top:14px"><button class="bt primario" id="pok" type="button">Listo</button></div>
-</dialog>
-<dialog id="pal" aria-label="Paleta de comandos"><input id="pq" placeholder="Escribe un comando…"><div id="pl"></div></dialog>
+    <script>
+      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
+      const COOKIE_VALUE = 'true';
 
-<script>
-if(window.innerWidth<=900)document.body.classList.add('cerrada');
-
-const I={bajar:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',rayo:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',pin:'<path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v6"/>',lapiz:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',persona:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',disco:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',logo:'<path d="M6 18V6l12 12V6"/>',mas:'<path d="M12 5v14M5 12h14"/>',lupa:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',ajustes:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',menu:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',tema:'<path d="M20 14.5A8 8 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',clip:'<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L14 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',env:'<path d="M12 19V5M6 11l6-6 6 6"/>',alto:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',copiar:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',ok:'<path d="m5 13 4 4L19 7"/>',regen:'<path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/>',doc:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 5 5 3-3 5 5"/>',cod:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',basura:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',flecha:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
-const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';
-const $=id=>document.getElementById(id);
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const boton=(c,icono,nombre,fn)=>{const b=el('button',c);b.type='button';b.innerHTML=ico(icono);b.title=nombre;b.setAttribute('aria-label',nombre);b.onclick=fn;return b};
-document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ico(e.dataset.i));
-
-const CLAVE='nova_muestra';
-let chats=[],actual=null,pendientes=[],timer=null;
-const archivos=new Map();
-const MARCA='<svg class="mk" viewBox="14 14 172 172" aria-hidden="true"><path d="M24 52L76 22V148L24 178Z" fill="#8ea6c4"/><path d="M76 22L176 148L124 178L24 52Z" fill="#c3d2e6"/><path d="M124 52L176 22V148L124 178Z" fill="#647c9c"/><circle cx="150" cy="100" r="11" fill="#d9c3a0"/></svg>';
-const AJ='nova_ajustes';
-let cfg={tema:'oscuro',color:0,letra:15,enter:true,nombre:'',instr:'',modo:'Conversar',largo:'Normal',modelo:'qwen3:4b-instruct',razonar:false};
-try{Object.assign(cfg,JSON.parse(localStorage.getItem(AJ)))}catch(e){}
-const COLORES=[['Niebla','#8fb1d9','#18588c'],['Esmeralda','#66c29d','#0f7655'],['Ámbar','#dfb472','#8f6218'],['Cobalto','#95a8f0','#334ac0']];
-const MODOS={
-  'Conversar':['chat','Pregunta lo que quieras y razona con claridad',['Ayúdame a organizar mi semana por bloques de prioridad','Explícame un tema complejo paso a paso con un ejemplo','Dame tres ideas concretas para mejorar un proyecto web']],
-  'Documentos':['doc','Adjunta un documento de texto o código y extrae lo clave',['Resume el archivo adjunto en cinco puntos clave','Extrae fechas, nombres y cifras importantes del texto','Compara los archivos adjuntos y destaca diferencias']],
-  'Código':['cod','Pega tu código o adjunta el archivo fuente',['Encuentra posibles errores o cuellos de botella en este código','Explica qué hace este fragmento línea por línea','Escribe casos de prueba claros para esta función']],
-  'Imagen':['img','Prepara instrucciones o analiza texto de capturas',['Ayúdame a redactar un prompt preciso para describir una escena','Organiza y estructura el texto extraído de una captura','Explica cómo interpretar los datos de este gráfico']]
-};
-
-let googleAccount=null;
-let googleAuthActions=null;
-
-function renderAvatarInto(target,name,photoUrl){
-  target.replaceChildren();
-  if(photoUrl){
-    const img=document.createElement('img');
-    img.src=photoUrl;
-    img.alt=name||'Usuario';
-    img.referrerPolicy='no-referrer';
-    img.onerror=()=>{
-      target.textContent=((name||'?')[0]||'?').toUpperCase();
-    };
-    target.append(img);
-    return;
-  }
-  target.textContent=((name||'?')[0]||'?').toUpperCase();
-}
-
-function makeGoogleBtn(compact){
-  const btn=document.createElement('button');
-  btn.type='button';
-  btn.className='gsi-material-button'+(compact?' compact':'');
-  btn.title='Iniciar sesión con Google';
-  btn.setAttribute('aria-label','Iniciar sesión con Google');
-  btn.innerHTML='<div class="gsi-material-button-icon"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div><span class="gsi-material-button-contents">Iniciar sesión con Google</span>';
-  btn.onclick=()=>{
-    if(googleAuthActions&&googleAuthActions.signIn){
-      googleAuthActions.signIn();
-    }else{
-      avisar('El acceso con Google está cargando o no está disponible en este entorno.');
-    }
-  };
-  return btn;
-}
-
-function pintarCuenta(){
-  const display=(cfg.nombre||'').trim()||(googleAccount?.displayName||'').trim()||'Mi cuenta';
-  const photo=googleAccount?.photoURL||'';
-  $('cn').textContent=display;
-  $('ce').textContent=googleAccount?.email||'Conectar cuenta de Google';
-  renderAvatarInto($('av'),display,photo);
-  renderAvatarInto($('av2'),display,photo);
-
-  const hdrSlot=$('google-hdr-slot');
-  if(hdrSlot){
-    hdrSlot.replaceChildren();
-    if(googleAccount){
-      const pill=el('button','auth-pill-btn');
-      pill.type='button';
-      pill.title=googleAccount.email||'Cuenta de Google conectada';
-      const miniAv=el('div','avatar');
-      renderAvatarInto(miniAv,display,photo);
-      const lbl=el('span','',googleAccount.displayName||googleAccount.email||'Google');
-      pill.append(miniAv,lbl);
-      pill.onclick=()=>$('cuenta').click();
-      hdrSlot.append(pill);
-    }else{
-      hdrSlot.append(makeGoogleBtn(true));
-    }
-  }
-
-  const gName=$('perfil-gname'),gEmail=$('perfil-gemail'),gBox=$('google-modal-box');
-  if(gName&&gEmail&&gBox){
-    gBox.replaceChildren();
-    if(googleAccount){
-      gName.textContent=googleAccount.displayName||'Cuenta de Google';
-      gEmail.textContent=googleAccount.email||'Sesión verificada con Google';
-      const p=el('p','','Sesión iniciada con Google en este navegador.');
-      const out=el('button','bt','Cerrar sesión de Google');
-      out.type='button';
-      out.onclick=()=>googleAuthActions?.signOut?.();
-      gBox.append(p,out);
-    }else{
-      gName.textContent='Perfil local de NOVA AI';
-      gEmail.textContent='Conecta tu cuenta para sincronizar tu nombre y foto';
-      const p=el('p','','Inicia sesión de forma segura con tu cuenta oficial de Google.');
-      gBox.append(p,makeGoogleBtn(false));
-    }
-  }
-}
-
-function aplicar(){
-  pintarCuenta();
-  const r=document.documentElement,c=COLORES[cfg.color]||COLORES[0],claro=cfg.tema==='claro';
-  r.dataset.tema=cfg.tema;
-  r.style.setProperty('--ac',c[claro?2:1]);
-  r.style.setProperty('--ac-tx',claro?'#ffffff':'#0d131d');
-  r.style.setProperty('--soft',c[claro?2:1]+'1f');
-  const meta=document.querySelector('meta[name=theme-color]');
-  if(meta)meta.content=claro?'#f8f8f6':'#101216';
-  document.body.style.fontSize=cfg.letra+'px';
-  $('texto').placeholder='Escribe a NOVA o arrastra archivos aquí';
-  try{localStorage.setItem(AJ,JSON.stringify(cfg))}catch(e){}
-}
-
-const seg=(cont,ops,val,fn)=>cont.replaceChildren(...ops.map(([v,t])=>{
-  const b=el('button','',t);
-  b.type='button';
-  b.setAttribute('aria-pressed',v===val);
-  b.onclick=()=>fn(v);
-  return b;
-}));
-const pintarLargo=()=>seg($('largo'),['Breve','Normal','Detallada'].map(v=>[v,v]),cfg.largo,v=>{cfg.largo=v;aplicar();pintarLargo()});
-
-try{chats=JSON.parse(localStorage.getItem(CLAVE))||[]}catch(e){}
-const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(chats))}catch(e){}};
-const CLAVE_MEMORIA='nova_memoria_v1';
-let memorias=[];
-try{memorias=JSON.parse(localStorage.getItem(CLAVE_MEMORIA))||[]}catch(e){memorias=[]}
-if(!Array.isArray(memorias))memorias=[];
-const guardarMemorias=()=>{try{localStorage.setItem(CLAVE_MEMORIA,JSON.stringify(memorias))}catch(e){avisar('No pude guardar la memoria en este navegador.')}};
-const chat=()=>chats.find(c=>c.id===actual);
-const peso=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
-
-/* Conexión con el servidor público de NOVA AI. El modelo se ejecuta en el backend. */
-const OLLAMA = 'https://nova-ai-backend-qfx1.onrender.com';
-const LARGOS={Breve:'Responde de forma breve.',Normal:'',Detallada:'Responde con detalle y con ejemplos.'};
-async function leerAdjuntos(m){
-  if(m.ctx!=null||!m.adj||!m.adj.length)return;
-  const partes=[];
-  for(const a of m.adj){
-    const f=archivos.get(a.id);
-    if(f&&(f.file.type.startsWith('text/')||/\.(txt|csv|md|json|py|js|ts|html|css|java|c|cpp|sql|xml)$/i.test(a.n))){
-      const t=await f.file.slice(0,12000).text();
-      partes.push('Archivo '+a.n+(f.file.size>12000?' (solo el principio)':'')+':\n'+t);
-    }else partes.push('El usuario adjuntó '+a.n+', pero NOVA todavía no puede leer ese formato. Díselo.');
-  }
-  m.ctx=partes.join('\n\n');
-}
-async function generarRespuesta(mensajes,alRecibir,senal){
-  const instrucciones=[cfg.instr.trim(),LARGOS[cfg.largo]||''].filter(Boolean).join('\n\n');
-  const contenido=[];
-  for(const m of mensajes){
-    if(m.r==='u') await leerAdjuntos(m);
-    let texto=m.x||'';
-    if(m.ctx) texto+=(texto?'\n\n':'')+'Contenido de los archivos adjuntos:\n'+m.ctx;
-    if(m.adj&&m.adj.length&&!m.ctx)
-      texto+=(texto?'\n\n':'')+'El usuario adjuntó archivos, pero no se pudo recuperar su contenido. Pídele que vuelva a adjuntarlos.';
-    if(texto.trim()) contenido.push({role:m.r==='u'?'user':'assistant',content:texto});
-  }
-  if(instrucciones && contenido.length && contenido[0].role==='user'){
-    contenido[0].content='Instrucciones adicionales para esta conversación:\n'+instrucciones+'\n\n'+contenido[0].content;
-  }
-  const resp=await fetch(OLLAMA+'/api/chat',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
-    body:JSON.stringify({messages:contenido,memories:memorias}),
-    signal:senal
-  });
-  if(!resp.ok){
-    let detalle='';
-    try{const d=await resp.json();detalle=d.detail||d.error||d.message||''}catch(e){}
-    throw new Error(detalle||'HTTP '+resp.status);
-  }
-  const dato=await resp.json();
-  if(dato.error) throw new Error(dato.error);
-  const respuesta=dato.message?.content;
-  if(typeof respuesta!=='string'||!respuesta.trim())
-    throw new Error('El servidor respondió, pero no devolvió texto.');
-  alRecibir(respuesta);
-  return respuesta;
-}
-
-async function actualizarMemoria(mensajes,respuesta){
-  if(!mensajes.length||!respuesta||!respuesta.trim())return;
-  try{
-    const intercambio=mensajes.slice(-2).map(m=>({role:m.r==='u'?'user':'assistant',content:m.x||''}));
-    const resp=await fetch(OLLAMA+'/api/memory/extract',{
-      method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
-      body:JSON.stringify({messages:[...intercambio,{role:'assistant',content:respuesta}],memories:memorias})
-    });
-    if(!resp.ok)return;
-    const dato=await resp.json();
-    if(dato.ok===true&&Array.isArray(dato.memories)){
-      memorias=dato.memories.filter(x=>typeof x==='string'&&x.trim()).slice(0,40);
-      guardarMemorias();
-    }
-  }catch(e){console.warn('No se pudo actualizar la memoria de NOVA:',e)}
-}
-function explicar(e){
-  if(e instanceof TypeError)return 'No pude conectar con el servidor de NOVA AI. Comprueba que el servidor esté encendido y que el enlace de conexión siga activo.';
-  if(/Failed to fetch|NetworkError|fetch/i.test(e.message))return 'No pude conectar con NOVA AI. El servidor puede estar apagado o el enlace de conexión puede haber cambiado.';
-  return 'El servidor de NOVA AI respondió con un error: '+e.message;
-}
-
-/* Formato de las respuestas */
-function formato(t){
-  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const linea=s=>esc(s).split(/(`[^`]+`)/).map((p,i)=>i%2?'<code>'+p.slice(1,-1)+'</code>':
-    p.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
-     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')).join('');
-  const L=t.split('\n');let h='',i=0;
-  const celdas=s=>s.trim().replace(/^\||\|$/g,'').split('|');
-  const lista=/^\s*([-*•]|\d+[.)])\s+/;
-  while(i<L.length){
-    const l=L[i];let m;
-    if(m=l.match(/^\s*```(\S*)/)){
-      const c=[];i++;while(i<L.length&&!/^\s*```\s*$/.test(L[i]))c.push(L[i++]);i++;
-      h+='<div class="codigo"><div><span>'+esc(m[1]||'código')+'</span><button class="cop" type="button">Copiar</button></div><pre><code>'+esc(c.join('\n'))+'</code></pre></div>';
-    }else if(m=l.match(/^(#{1,4})\s+(.*)/)){h+='<h'+(m[1].length+1)+'>'+linea(m[2])+'</h'+(m[1].length+1)+'>';i++}
-    else if(l.includes('|')&&/^\s*\|?[\s:]*-{2,}[\s|:-]*$/.test(L[i+1]||'')){
-      h+='<div class="tabla"><table><tr>'+celdas(l).map(c=>'<th>'+linea(c.trim())+'</th>').join('')+'</tr>';i+=2;
-      while(i<L.length&&L[i].includes('|'))h+='<tr>'+celdas(L[i++]).map(c=>'<td>'+linea(c.trim())+'</td>').join('')+'</tr>';
-      h+='</table></div>';
-    }else if(m=l.match(lista)){
-      const num=/\d/.test(m[1]),et=num?'ol':'ul';h+='<'+et+(num?' start="'+parseInt(m[1])+'"':'')+'>';
-      while(i<L.length&&lista.test(L[i])&&/\d/.test(L[i].match(lista)[1])===num)h+='<li>'+linea(L[i++].replace(lista,''))+'</li>';
-      h+='</'+et+'>';
-    }else if(!l.trim())i++;
-    else{const p=[l];i++;while(i<L.length&&L[i].trim()&&!/^\s*```|^#{1,4}\s|\|/.test(L[i])&&!lista.test(L[i]))p.push(L[i++]);h+='<p>'+p.map(linea).join('<br>')+'</p>'}
-  }
-  return h;
-}
-function cuerpo(r,m,activo){
-  r.innerHTML=formato(m.x);
-  if(activo&&!m.x)r.innerHTML='<div class="piensa"><i></i><i></i><i></i><span>Pensando</span></div>';
-  if(m.err)r.append(el('div','error',m.err));
-}
-
-function ficha(a,quitar){
-  const d=el('div','ficha'),ver=el('button'),f=archivos.get(a.id);
-  ver.type='button';
-  let t;
-  if(f&&f.file.type.startsWith('image/')){t=el('img','tipo');t.src=f.url;t.alt=''}
-  else t=el('div','tipo',(a.n.includes('.')?a.n.split('.').pop():'?').slice(0,4).toUpperCase());
-  const i=el('div');i.style.minWidth=0;i.append(el('strong','',a.n),el('small','',peso(a.s)));
-  ver.append(t,i);ver.onclick=()=>previa(a);d.append(ver);
-  if(quitar)d.append(boton('ib','x','Quitar',quitar));
-  return d;
-}
-
-async function previa(a){
-  const v=$('vista'),f=archivos.get(a.id);
-  v.replaceChildren();$('pnom').textContent='Vista previa';
-  v.append(el('h3','',a.n),el('p','',peso(a.s)));
-  $('panel').classList.add('ver');
-  if(!f){v.append(el('p','','El contenido no se guarda en esta muestra. Vuelve a adjuntar el archivo para verlo.'));return}
-  const {file,url}=f,t=file.type;
-  let m;
-  if(t.startsWith('image/')){m=el('img');m.alt=a.n}
-  else if(t.startsWith('audio/')){m=el('audio');m.controls=true}
-  else if(t.startsWith('video/')){m=el('video');m.controls=true}
-  else if(t==='application/pdf'){m=el('iframe');m.title=a.n}
-  if(m){m.src=url;v.append(m)}
-  else if(t.startsWith('text/')||/\.(txt|csv|md|json|py|js|ts|html|css|java|c|cpp|sql|xml)$/i.test(a.n)){
-    v.append(el('pre','',(await file.slice(0,6000).text())+(file.size>6000?'\n…':'')));
-  }else v.append(el('p','','Este formato necesita procesamiento local para mostrar su contenido. Se conectará en una fase posterior.'));
-}
-
-function confirmar(b,fn){
-  if(b.dataset.ok){fn();return}
-  const antes=b.innerHTML;b.dataset.ok=1;b.classList.add('seguro');b.textContent='¿Borrar?';
-  setTimeout(()=>{delete b.dataset.ok;b.classList.remove('seguro');b.innerHTML=antes},3000);
-}
-function pintarHistorial(){
-  const h=$('historial'),q=$('q').value.toLowerCase();h.replaceChildren();
-  const lista=chats.filter(c=>(c.t+' '+c.m.map(m=>m.x).join(' ')).toLowerCase().includes(q));
-  let grupo='';
-  lista.sort((x,y)=>(!!y.fijo-!!x.fijo)||y.id-x.id).forEach(c=>{
-    const g=c.fijo?'Fijadas':new Date(c.id).toDateString()===new Date().toDateString()?'Hoy':'Anteriores';
-    if(g!==grupo){grupo=g;h.append(el('h4','',g))}
-    const d=el('div','item'+(c.id===actual?' on':'')),b=el('button','',c.t);
-    b.type='button';
-    b.onclick=()=>{detener();actual=c.id;if(innerWidth<=768)document.body.classList.add('cerrada');pintar();alFinal()};
-    const ren=()=>{const i=el('input','edit');i.value=c.t;i.setAttribute('aria-label','Nuevo nombre');let fin=false;
-      const ok=g=>{if(fin)return;fin=true;if(g&&i.value.trim())c.t=i.value.trim().slice(0,60);guardar();pintar()};
-      i.onkeydown=e=>{if(e.key==='Enter')ok(true);if(e.key==='Escape')ok(false)};i.onblur=()=>ok(true);b.replaceWith(i);i.focus();i.select()};
-    d.append(b,boton('ib','pin',c.fijo?'Desfijar':'Fijar',()=>{c.fijo=!c.fijo;guardar();pintarHistorial()}),boton('ib','lapiz','Renombrar',ren));
-    const x=boton('ib fija','basura','Eliminar conversación',()=>confirmar(x,()=>{
-      if(c.id===actual){detener();actual=null}
-      chats=chats.filter(z=>z.id!==c.id);guardar();pintar();
-    }));d.append(x);
-    h.append(d);
-  });
-  if(!lista.length)h.append(el('h4','',q?'Sin resultados':'Sin conversaciones'));
-}
-
-function inicio(){
-  const d=el('div','inicio');d.innerHTML=MARCA;
-  const h=new Date().getHours(),sal=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
-  const n=(cfg.nombre||'').trim()||(googleAccount?.displayName||'').split(' ')[0]||'';
-  const t=el('h1');
-  (sal+(n?', '+n:'')).split(' ').forEach((w,i)=>{const x=el('span','pal',w);x.style.animationDelay=(.18+i*.1)+'s';t.append(x,' ')});
-  d.append(t);
-
-  const info=MODOS[cfg.modo]||MODOS.Conversar;
-  d.append(el('p','inicio-sub',info[1]));
-
-  const modosBar=el('div','modos');
-  Object.entries(MODOS).forEach(([nombre,[icono]])=>{
-    const b=el('button');b.type='button';
-    b.innerHTML=ico(icono)+'<span>'+nombre+'</span>';
-    b.setAttribute('aria-pressed',cfg.modo===nombre);
-    b.onclick=()=>{cfg.modo=nombre;aplicar();pintar()};
-    modosBar.append(b);
-  });
-  d.append(modosBar);
-
-  const ideasGrid=el('div','ideas');
-  info[2].forEach(sug=>{
-    const b=el('button');b.type='button';
-    b.append(el('span','',sug));
-    b.insertAdjacentHTML('beforeend',ico('flecha'));
-    b.onclick=()=>{
-      $('texto').value=sug;
-      ajustar();
-      $('texto').focus();
-    };
-    ideasGrid.append(b);
-  });
-  d.append(ideasGrid);
-  return d;
-}
-
-function alFinal(){const z=$('zona'),ir=()=>{z.scrollTop=z.scrollHeight};ir();requestAnimationFrame(()=>{ir();setTimeout(ir,60)})}
-function pintar(){
-  const c=chat(),z=$('chat');z.replaceChildren();
-  $('titulo').textContent=c?c.t:'Nueva conversación';
-  document.body.classList.toggle('vacio',!c);
-  if(!c)z.append(inicio());
-  else c.m.forEach((m,n)=>{
-    const d=el('div','msg '+m.r);
-    if(m.r==='u'){
-      if(m.adj.length){const f=el('div','fichas');m.adj.forEach(a=>f.append(ficha(a)));d.append(f)}
-      if(m.x)d.append(el('div','burbuja',m.x));
-    }else{
-      const q=el('div','quien');q.innerHTML=MARCA;q.append('NOVA');
-      const r=el('div','resp');cuerpo(r,m,timer&&n===c.m.length-1);d.append(q,r);
-      const ac=el('div','acc');
-      const cp=boton('ib','copiar','Copiar respuesta',async()=>{
-        try{await navigator.clipboard.writeText(m.x);cp.innerHTML=ico('ok')}catch(e){avisar('El navegador no permitió copiar.')}
-      });
-      ac.append(cp);
-      if(n===c.m.length-1)ac.append(boton('ib','regen','Regenerar respuesta',()=>{if(timer)return;c.m.pop();responder(c)}));
-      d.append(ac);
-    }
-    if(timer&&m.r==='a'&&n===c.m.length-1)d.classList.add('pensando');
-    z.append(d);
-  });
-  pintarHistorial();estado();
-}
-
-async function responder(c){
-  const previos=c.m.slice(),m={r:'a',x:''},ctl=new AbortController();c.m.push(m);timer=ctl;
-  guardar();pintar();$('zona').scrollTop=$('zona').scrollHeight;
-  let cuadro=0;
-  const dibujar=()=>{cuadro=0;if(timer!==ctl||actual!==c.id)return;
-    const z=$('zona'),abajo=z.scrollHeight-z.scrollTop-z.clientHeight<80,r=$('chat').querySelector('.msg.a:last-child .resp');
-    if(r)cuerpo(r,m,true);if(abajo)z.scrollTop=z.scrollHeight};
-  try{
-    await generarRespuesta(previos,p=>{m.x+=p;if(!cuadro)cuadro=requestAnimationFrame(dibujar)},ctl.signal);
-    if(!m.x)m.err='El modelo no devolvió texto. Prueba a regenerar.';
-    else await actualizarMemoria(previos,m.x);
-  }catch(e){if(e.name!=='AbortError')m.err=explicar(e)}
-  if(timer===ctl){timer=null;guardar();pintar()}else guardar();
-}
-function detener(){
-  if(!timer)return;
-  timer.abort();timer=null;
-  const c=chat(),u=c&&c.m[c.m.length-1];if(u&&u.r==='a'&&!u.x)u.x='Respuesta detenida.',u.err='';
-  guardar();pintar();
-}
-
-function estado(){
-  const b=$('enviar');
-  b.innerHTML=ico(timer?'alto':'env');
-  b.title=timer?'Detener':'Enviar';b.setAttribute('aria-label',b.title);
-  b.disabled=!timer&&!$('texto').value.trim()&&!pendientes.length;
-}
-function enviar(){
-  if(timer)return;
-  const x=$('texto').value.trim();
-  if(!x&&!pendientes.length)return;
-  let c=chat();
-  if(!c){c={id:Date.now(),t:(x||pendientes[0].n).slice(0,42),m:[]};chats.unshift(c);actual=c.id}
-  c.m.push({r:'u',x,adj:pendientes});
-  pendientes=[];$('texto').value='';ajustar();pintarPend();guardar();responder(c);
-  $('zona').scrollTop=$('zona').scrollHeight;
-}
-function pintarPend(){
-  $('pend').replaceChildren(...pendientes.map(a=>ficha(a,()=>{pendientes=pendientes.filter(p=>p!==a);pintarPend()})));
-  estado();
-}
-function agregar(lista){
-  for(const file of lista){
-    const a={id:Date.now()+'-'+Math.random().toString(36).slice(2),n:file.name,s:file.size};
-    archivos.set(a.id,{file,url:URL.createObjectURL(file)});pendientes.push(a);
-  }
-  pintarPend();
-}
-function ajustar(){const t=$('texto');t.style.height='auto';t.style.height=t.scrollHeight+'px';estado()}
-
-$('texto').oninput=ajustar;
-$('texto').onkeydown=e=>{if(e.key==='Enter'&&!matchMedia('(pointer:coarse)').matches&&(cfg.enter?!e.shiftKey:e.ctrlKey)&&!e.isComposing){e.preventDefault();enviar()}};
-$('enviar').onclick=()=>timer?detener():enviar();
-$('clip').onclick=()=>$('file').click();
-$('file').onchange=e=>{agregar(e.target.files);e.target.value=''};
-addEventListener('dragover',e=>{e.preventDefault();$('caja').classList.add('soltar')});
-addEventListener('dragleave',e=>{if(!e.relatedTarget)$('caja').classList.remove('soltar')});
-addEventListener('drop',e=>{e.preventDefault();$('caja').classList.remove('soltar');agregar(e.dataTransfer.files)});
-$('nuevo').onclick=()=>{detener();actual=null;if(innerWidth<=768)document.body.classList.add('cerrada');pintar();$('texto').focus()};
-$('q').oninput=pintarHistorial;
-$('menu').onclick=()=>document.body.classList.toggle('cerrada');
-$('velo').onclick=()=>document.body.classList.add('cerrada');
-$('pcerrar').onclick=()=>$('panel').classList.remove('ver');
-$('tema').onclick=()=>{cfg.tema=cfg.tema==='claro'?'oscuro':'claro';aplicar()};
-function avisar(t){const a=el('div','aviso',t);($('dlg').open?$('dlg'):$('perfil').open?$('perfil'):document.body).append(a);setTimeout(()=>a.remove(),3200)}
-function bajar(nombre,texto){
-  const a=el('a');a.href=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-const exportar=()=>{const c=chat();if(!c){avisar('Abre una conversación para exportarla.');return}
-  bajar('NOVA conversacion.md','# '+c.t+'\n\n'+c.m.map(m=>(m.r==='u'?'## Tú':'## NOVA')+'\n'+m.x).join('\n\n'))};
-function fila(titulo,nota,control){const f=el('div','fila'),t=el('div','',titulo);t.append(el('small','',nota));f.append(t,control);return f}
-function campo(titulo,nota,ctl,clave){const f=el('label','col2',titulo);f.append(el('small','',' '+nota));ctl.value=cfg[clave];ctl.oninput=()=>{cfg[clave]=ctl.value;aplicar()};f.append(ctl);return f}
-const opciones=(ops,clave)=>{const d=el('div','seg');seg(d,ops,cfg[clave],v=>{cfg[clave]=v;aplicar();seccion(pest);pintar()});return d};
-const bt=(t,fn,c)=>{const b=el('button','bt '+(c||''),t);b.type='button';b.onclick=fn;return b};
-let pest='Apariencia';
-const SEC={'Apariencia':'tema','Personalización':'persona','Escritura':'lapiz','Modelo':'rayo','Datos y privacidad':'disco'};
-function seccion(n){
-  pest=n;$('stit').textContent=n;
-  $('tabs').replaceChildren(el('h3','','Configuración'),...Object.entries(SEC).map(([k,i])=>{const b=el('button');b.type='button';b.innerHTML=ico(i)+'<span>'+k+'</span>';b.title=k;b.setAttribute('aria-selected',k===n);b.onclick=()=>seccion(k);return b}));
-  const s=$('sec');s.replaceChildren();
-  if(n==='Apariencia'){
-    const col=el('div','seg');COLORES.forEach((c,i)=>{const b=el('button','punto');b.type='button';b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.setAttribute('aria-pressed',i===cfg.color);b.onclick=()=>{cfg.color=i;aplicar();seccion(n)};col.append(b)});
-    s.append(fila('Tema','Claro u oscuro',opciones([['oscuro','Oscuro'],['claro','Claro']],'tema')),fila('Color de acento','Botones y detalles',col),fila('Tamaño de letra','Para leer con comodidad',opciones([[14,'Pequeña'],[15,'Normal'],[17,'Grande']],'letra')));
-  }else if(n==='Personalización'){
-    const a=el('input');a.type='text';a.maxLength=30;const t=el('textarea');t.rows=4;t.placeholder='Ej.: responde en español y con ejemplos';
-    s.append(campo('Tu nombre','Aparece en el saludo',a,'nombre'),campo('Instrucciones para NOVA','NOVA las tendrá en cuenta',t,'instr'));a.addEventListener('input',()=>{if(!actual)pintar()});
-  }else if(n==='Escritura'){
-    s.append(fila('Enviar con','La otra combinación salta de línea',opciones([[true,'Enter'],[false,'Ctrl+Enter']],'enter')),fila('Largo de respuesta','Cuánto se extiende NOVA',opciones([['Breve','Breve'],['Normal','Normal'],['Detallada','Detallada']],'largo')));
-  }else if(n==='Modelo'){
-    s.append(fila('Modelo activo','Configurado en el servidor de NOVA AI',el('strong','','GPT-OSS 20B (Groq)')),fila('Conexión','Servidor remoto de NOVA AI',el('strong','','Conectado por API')));
-  }else{
-    const f=el('input');f.type='file';f.accept='.json';f.hidden=true;
-    f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!Array.isArray(d)||!d.every(c=>c&&typeof c.id==='number'&&typeof c.t==='string'&&Array.isArray(c.m)&&c.m.every(m=>typeof m.x==='string'&&(m.r==='a'||Array.isArray(m.adj)))))throw 0;
-      const ids=new Set(chats.map(c=>c.id));chats.push(...d.filter(c=>!ids.has(c.id)));guardar();pintar();seccion(n)}catch(e){avisar('Ese archivo no es una copia de NOVA.')}};
-    const listaMemoria=el('div');
-    const pintarMemoria=()=>{
-      listaMemoria.replaceChildren();
-      if(!memorias.length){listaMemoria.append(el('small','','Todavía no hay recuerdos guardados. NOVA irá guardando información útil de tus conversaciones.'));return}
-      memorias.forEach((recuerdo,i)=>{
-        const linea=el('div','fila'),txt=el('div','',recuerdo),b=bt('Eliminar',()=>{memorias.splice(i,1);guardarMemorias();pintarMemoria()},'peligro');
-        linea.append(txt,b);listaMemoria.append(linea);
-      });
-    };
-    pintarMemoria();
-    s.append(fila('Memoria inteligente','Recuerdos guardados en este navegador',el('strong','',String(memorias.length))),listaMemoria,
-      fila('Borrar recuerdos','Elimina toda la memoria de NOVA',(()=>{const x=bt('Borrar memoria',()=>confirmar(x,()=>{memorias=[];guardarMemorias();seccion(n)}),'peligro');return x})()),
-      fila('Espacio usado',chats.length+' conversación(es)',el('strong','',peso(new Blob([JSON.stringify(chats)]).size))),
-      fila('Copia de seguridad','Guarda tu historial en un archivo',bt('Descargar',()=>bajar('NOVA historial.json',JSON.stringify(chats)))),
-      fila('Restaurar','Carga una copia anterior',bt('Elegir archivo',()=>f.click())),f,
-      fila('Borrar historial','No se puede deshacer',(()=>{const x=bt('Borrar todo',()=>confirmar(x,()=>{detener();chats=[];actual=null;guardar();pintar();seccion(n)}),'peligro');return x})()));
-  }
-  pintarLargo();
-}
-$('ajustes').onclick=()=>{seccion(pest);$('dlg').showModal()};
-$('cerrar').onclick=()=>$('dlg').close();
-$('exportar').onclick=exportar;
-const CMD=[['mas','Nueva conversación',()=>$('nuevo').click()],['clip','Adjuntar archivos',()=>$('file').click()],['tema','Cambiar tema',()=>$('tema').click()],['bajar','Exportar conversación',exportar],['persona','Cuenta y Google Sign-In',()=>$('cuenta').click()],['ajustes','Abrir configuración',()=>$('ajustes').click()]];
-function pintarCmd(){const q=$('pq').value.toLowerCase();$('pl').replaceChildren(...CMD.filter(c=>c[1].toLowerCase().includes(q)).map(([i,t,fn])=>{const b=el('button');b.type='button';b.innerHTML=ico(i);b.append(t);b.onclick=()=>{$('pal').close();fn()};return b}))}
-const abrirCmd=()=>{if($('dlg').open||$('pal').open)return;$('pq').value='';pintarCmd();$('pal').showModal()};
-$('cmd').onclick=abrirCmd;$('pq').oninput=pintarCmd;
-$('pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('pl').querySelector('button')?.click()}};
-$('pal').onclick=e=>{if(e.target===$('pal'))$('pal').close()};
-addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();abrirCmd()}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();document.body.classList.toggle('cerrada')}
-});
-aplicar();pintarLargo();
-$('chat').addEventListener('click',async e=>{const b=e.target.closest('.cop');if(!b)return;
-  try{await navigator.clipboard.writeText(b.closest('.codigo').querySelector('code').textContent);b.textContent='Copiado'}catch(x){avisar('El navegador no permitió copiar.')}});
-$('cuenta').onclick=()=>{
-  pintarCuenta();
-  $('pn').value=cfg.nombre;
-  $('pc').textContent=chats.length;
-  $('pm').textContent=chats.reduce((t,c)=>t+c.m.filter(m=>m.r==='u').length,0);
-  $('perfil').showModal();
-};
-$('pn').oninput=()=>{cfg.nombre=$('pn').value;aplicar();if(!actual)pintar()};
-$('pok').onclick=()=>$('perfil').close();
-pintar();alFinal();
-
-/* Botón "ir al final" */
-(()=>{const z=$('zona'),b=$('alfinal');
-  const mira=()=>b.classList.toggle('ver',z.scrollHeight-z.scrollTop-z.clientHeight>150);
-  z.addEventListener('scroll',mira,{passive:true});
-  new ResizeObserver(mira).observe($('chat'));
-  addEventListener('resize',mira);
-  b.onclick=()=>z.scrollTo({top:z.scrollHeight,behavior:'smooth'});
-  mira();
-})();
-
-/* 1) Guardado seguro: IndexedDB respaldo */
-(()=>{
-  const abre=()=>new Promise((ok,no)=>{const r=indexedDB.open('nova_db',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-  let dbp=null;const db=()=>dbp||(dbp=abre());
-  const poner=async(k,v)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
-  const leer=async k=>{const d=await db();return new Promise((ok,no)=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
-  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
-  const orig=Storage.prototype.setItem;let avisado=false;
-  Storage.prototype.setItem=function(k,v){
-    if(this!==localStorage||k!==CLAVE)return orig.call(this,k,v);
-    const t=Date.now();let ok=true;
-    try{orig.call(this,k,v);orig.call(this,CLAVE+'_t',String(t))}catch(e){ok=false}
-    let respaldo;try{respaldo=poner('chats',{t,v})}catch(e){respaldo=Promise.reject(e)}
-    respaldo.then(()=>{if(!ok&&!avisado){avisado=true;avisar('El almacenamiento del navegador está lleno. Guardé una copia de respaldo aparte.')}if(ok)avisado=false})
-      .catch(()=>{if(!ok&&!avisado){avisado=true;avisar('No pude guardar tus conversaciones. Descarga una copia en Configuración › Datos y privacidad.')}});
-  };
-  (async()=>{try{
-    const r=await leer('chats');if(!r)return;
-    const tl=+localStorage.getItem(CLAVE+'_t')||0;
-    if(r.t>tl){const d=JSON.parse(r.v);if(Array.isArray(d)&&d.length){chats=d;pintar();avisar('Recuperé tus conversaciones desde la copia de respaldo.')}}
-  }catch(e){}})();
-})();
-
-/* 2) Formato extra: citas, líneas, listas anidadas y resaltado de sintaxis */
-(()=>{
-  const base=formato;
-  const inline=x=>base(x).replace(/^<p>/,'').replace(/<\/p>$/,'');
-  const reLis=/^\s*([-*•]|\d+[.)])\s+(.*)/;
-  const anidada=ls=>{
-    const raiz={ind:-1,ch:[]},pila=[raiz];
-    ls.forEach(l=>{const m=l.match(reLis),ind=l.match(/^\s*/)[0].replace(/\t/g,'    ').length,n={ind,num:/\d/.test(m[1]),x:m[2],ch:[]};
-      while(pila.length>1&&pila[pila.length-1].ind>=ind)pila.pop();
-      pila[pila.length-1].ch.push(n);pila.push(n)});
-    const pinta=ch=>{const num=ch[0].num,et=num?'ol':'ul';
-      return '<'+et+'>'+ch.map(n=>'<li>'+inline(n.x)+(n.ch.length?pinta(n.ch):'')+'</li>').join('')+'</'+et+'>'};
-    return pinta(raiz.ch);
-  };
-  const KW='and|as|assert|async|await|break|case|catch|class|const|continue|def|default|del|do|elif|else|enum|except|export|extends|finally|fn|for|from|function|global|if|implements|import|in|interface|is|lambda|let|match|new|nonlocal|not|of|or|package|pass|private|public|raise|return|static|struct|super|switch|this|throw|try|typeof|var|void|while|with|yield|True|False|None|true|false|null|undefined|self';
-  const hl=(lang,cod)=>{
-    lang=lang.toLowerCase();
-    const com=/^(py|python|sh|bash|shell|zsh|yaml|yml|ruby|rb|ps1|powershell|r)$/.test(lang)?'#.*':lang==='sql'?'--.*':/^(html|xml|código|)$/.test(lang)?'(?!)':'\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/';
-    const re=new RegExp('('+com+')|(&quot;(?:(?!&quot;)[^\\n])*&quot;|\'[^\'\\n]*\'|`[^`\\n]*`)|\\b('+KW+')\\b|\\b(\\d+(?:\\.\\d+)?)\\b','g');
-    return cod.replace(re,(t,c,st,k,n)=>c?'<span class="c-com">'+c+'</span>':st?'<span class="c-str">'+st+'</span>':k?'<span class="c-kw">'+k+'</span>':'<span class="c-num">'+n+'</span>');
-  };
-  formato=function(t){
-    const L=t.split('\n'),partes=[];let normal=[],i=0,enCodigo=false;
-    const vuelca=()=>{if(normal.length){partes.push(base(normal.join('\n')));normal=[]}};
-    while(i<L.length){
-      const l=L[i];
-      if(/^\s*```/.test(l)){enCodigo=!enCodigo;normal.push(l);i++;continue}
-      if(enCodigo){normal.push(l);i++;continue}
-      if(/^\s*>/.test(l)){vuelca();const q=[];while(i<L.length&&/^\s*>/.test(L[i]))q.push(L[i++].replace(/^\s*>\s?/,''));partes.push('<blockquote>'+base(q.join('\n'))+'</blockquote>');continue}
-      if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){vuelca();partes.push('<hr>');i++;continue}
-      if(reLis.test(l)){const run=[];while(i<L.length&&reLis.test(L[i]))run.push(L[i++]);
-        if(run.some(x=>/^(\t| {2,})/.test(x))){vuelca();partes.push(anidada(run))}else normal.push(...run);continue}
-      normal.push(l);i++;
-    }
-    vuelca();
-    return partes.join('').replace(/(<div class="codigo"><div><span>)([^<]*)(<\/span><button class="cop" type="button">Copiar<\/button><\/div><pre><code>)([\s\S]*?)(<\/code><\/pre>)/g,(m,a,lang,b,cod,e)=>a+lang+b+hl(lang,cod)+e);
-  };
-})();
-
-/* 3) Copiar y editar mensajes propios */
-(()=>{
-  const base=pintar;
-  const editar=(c,n,d)=>{
-    if(timer){avisar('Espera a que NOVA termine o detén la respuesta.');return}
-    const m=c.m[n],b=d.querySelector('.burbuja'),ac=d.querySelector(':scope > .acc');
-    if(!b||!ac)return;
-    const f=el('div','edita'),ta=el('textarea'),fila=el('div'),ok=el('button','ok','Guardar y enviar'),no=el('button','','Cancelar');
-    ta.value=m.x;ta.rows=2;ta.setAttribute('aria-label','Editar mensaje');
-    const ajusta=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+4+'px'};
-    const cancela=()=>{f.replaceWith(b);ac.hidden=false};
-    const guarda=()=>{const x=ta.value.trim();if(!x&&!(m.adj&&m.adj.length))return;
-      c.m=c.m.slice(0,n);c.m.push({r:'u',x,adj:m.adj||[]});guardar();pintar();responder(c);alFinal()};
-    ta.oninput=ajusta;
-    ta.onkeydown=e=>{if(e.key==='Escape')cancela();else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();guarda()}};
-    ok.onclick=guarda;no.onclick=cancela;
-    fila.append(no,ok);f.append(ta,fila);b.replaceWith(f);ac.hidden=true;ajusta();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
-  };
-  pintar=function(){
-    base();
-    const c=chat();if(!c)return;
-    const ms=$('chat').querySelectorAll(':scope > .msg');
-    c.m.forEach((m,n)=>{
-      const d=ms[n];if(!d||m.r!=='u'||!m.x)return;
-      const ac=el('div','acc');
-      const cp=boton('ib','copiar','Copiar mensaje',async()=>{try{await navigator.clipboard.writeText(m.x);cp.innerHTML=ico('ok')}catch(e){avisar('El navegador no permitió copiar.')}});
-      ac.append(cp,boton('ib','lapiz','Editar mensaje',()=>editar(c,n,d)));
-      d.append(ac);
-    });
-  };
-  pintar();alFinal();
-})();
-
-/* 4) Accesibilidad */
-(()=>{
-  const v=el('div','sr');v.id='vivo';v.setAttribute('role','status');v.setAttribute('aria-live','polite');document.body.append(v);
-  const di=t=>{v.textContent='';setTimeout(()=>{v.textContent=t},60)};
-  const resp=responder;
-  responder=async function(c){di('NOVA está respondiendo');try{await resp(c)}finally{di('NOVA terminó de responder')}};
-  const av=avisar;
-  avisar=function(t){av(t);const a=document.querySelectorAll('.aviso');if(a.length)a[a.length-1].setAttribute('role','status')};
-})();
-
-/* Borrar conversación con deshacer 7s */
-(()=>{const conf=confirmar;
-  confirmar=function(b,fn){if(b&&b.classList.contains('fija')){fn();return}conf(b,fn)};
-})();
-(()=>{const prev=confirmar,hist=pintarHistorial;let pend=null;
-  const coloca=()=>{
-    if(!pend)return;const h=$('historial');
-    pend.ph.querySelector('i').style.animationDelay='-'+(Date.now()-pend.t0)+'ms';
-    const items=[...h.querySelectorAll('.item:not(.elim)')],ref=$('q').value?items[0]:items[pend.idx];
-    if(ref)ref.before(pend.ph);else h.append(pend.ph);
-  };
-  pintarHistorial=function(){hist();coloca()};
-  const caduca=()=>{if(!pend)return;const ph=pend.ph;pend=null;ph.classList.add('sale');setTimeout(()=>ph.remove(),280)};
-  const deshaz=()=>{
-    if(!pend)return;
-    const {q,pos,eraActual,ph}=pend;clearTimeout(pend.reloj);ph.remove();pend=null;
-    if(!chats.includes(q))chats.splice(Math.min(pos,chats.length),0,q);
-    const vuelve=eraActual===q.id&&actual===null;if(vuelve)actual=q.id;
-    guardar();if(vuelve)pintar();else pintarHistorial();
-  };
-  confirmar=function(b,fn){
-    if(!(b&&b.classList.contains('fija')))return prev(b,fn);
-    const item=b.closest('.item'),esActual=!!item&&item.classList.contains('on');
-    const antes=chats.slice(),eraActual=actual,real=pintar;
-    if(!esActual)pintar=()=>pintarHistorial();
-    try{fn()}finally{pintar=real}
-    const q=antes.find(c=>!chats.includes(c));if(!q)return;
-    if(pend){clearTimeout(pend.reloj);pend.ph.remove();pend=null}
-    const ph=el('div','item elim'),bt=el('button','','Deshacer');bt.type='button';
-    ph.setAttribute('role','status');bt.onclick=deshaz;
-    ph.append(el('span','','Conversación eliminada'),bt,el('i'));
-    const todos=chats.concat(q).sort((x,y)=>(!!y.fijo-!!x.fijo)||y.id-x.id);
-    pend={q,pos:antes.indexOf(q),eraActual,ph,idx:todos.indexOf(q),t0:Date.now(),reloj:setTimeout(caduca,7000)};
-    pintarHistorial();
-  };
-})();
-
-/* Cuenta local info */
-(()=>{
-  try{if(!localStorage.getItem('nova_desde'))localStorage.setItem('nova_desde',String(chats.length?Math.min(Date.now(),...chats.map(c=>c.id)):Date.now()))}catch(e){}
-  const dlg=$('perfil');
-  const anchor=$('perfil-acc-anchor');
-  const filaMeta=(t,n)=>{const f=el('div','fila'),d=el('div','',t);d.append(el('small','',n));const v=el('strong');f.append(d,v);return [f,v]};
-  const [f1,desde]=filaMeta('Usas NOVA desde','Primer día en este navegador');
-  const [f2,espacio]=filaMeta('Espacio usado','Lo que ocupan tus conversaciones');
-  const copia=el('button','bt','Descargar copia');copia.type='button';
-  const conf=el('button','bt','Configuración');conf.type='button';
-  anchor.before(f1,f2);
-  anchor.append(copia,conf);
-  copia.onclick=()=>{bajar('NOVA historial.json',JSON.stringify(chats));copia.textContent='Copia descargada';setTimeout(()=>copia.textContent='Descargar copia',2500)};
-  conf.onclick=()=>{dlg.close();$('ajustes').click()};
-  const abre=$('cuenta').onclick;
-  $('cuenta').onclick=function(e){
-    abre.call(this,e);
-    let t=+localStorage.getItem('nova_desde');
-    desde.textContent=t?new Date(t).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}):'—';
-    espacio.textContent=peso(new Blob([JSON.stringify(chats)]).size);
-  };
-})();
-
-/* Renderizado fluido */
-(()=>{const base=cuerpo;let ult=0,tm=0;
-  cuerpo=function(r,m,activo){
-    if(!activo||!m.x)return base(r,m,activo);
-    const ahora=performance.now();
-    if(ahora-ult>=140){ult=ahora;clearTimeout(tm);return base(r,m,activo)}
-    clearTimeout(tm);
-    tm=setTimeout(()=>{ult=performance.now();const z=$('zona'),abajo=z.scrollHeight-z.scrollTop-z.clientHeight<120;base(r,m,true);if(abajo)z.scrollTop=z.scrollHeight},140-(ahora-ult));
-  };
-})();
-</script>
-
-<!-- Firebase Auth (Google Sign-In) via Official CDN ESM -->
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
-  import {
-    getAuth,
-    GoogleAuthProvider,
-    onAuthStateChanged,
-    signInWithPopup,
-    signOut,
-  } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
-
-  let cachedAccessToken = null;
-  let isSigningIn = false;
-
-  const firebaseConfig = {
-    apiKey: 'AIzaSyCrc9JxoxXAkR0e-HKIbL7_-p2d1OQW1DI',
-    authDomain: 'yachty-craft-6m2sj.firebaseapp.com',
-    projectId: 'yachty-craft-6m2sj',
-    storageBucket: 'yachty-craft-6m2sj.firebasestorage.app',
-    messagingSenderId: '628089950651',
-    appId: '1:628089950651:web:d7144f7c57ece74586349e',
-  };
-
-  try {
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        googleAccount = {
-          uid: user.uid,
-          displayName: user.displayName || '',
-          email: user.email || '',
-          photoURL: user.photoURL || '',
-        };
-        if (!cfg.nombre && user.displayName) {
-          cfg.nombre = user.displayName.split(' ')[0].slice(0, 30);
-          aplicar();
-        } else {
-          pintarCuenta();
-        }
-        if (!actual) pintar();
-      } else {
-        cachedAccessToken = null;
-        googleAccount = null;
-        pintarCuenta();
-        if (!actual) pintar();
-      }
-    });
-
-    googleAuthActions = {
-      async signIn() {
-        if (isSigningIn) return;
-        isSigningIn = true;
-        try {
-          const result = await signInWithPopup(auth, provider);
-          const cred = GoogleAuthProvider.credentialFromResult(result);
-          cachedAccessToken = cred?.accessToken ?? null;
-          avisar('Sesión iniciada como ' + (result.user.displayName || result.user.email || 'Google'));
-        } catch (err) {
-          const code = err?.code || '';
-          if (code === 'auth/popup-blocked') {
-            avisar('El navegador bloqueó la ventana emergente de Google. Permite las ventanas emergentes e inténtalo de nuevo.');
-          } else if (code === 'auth/unauthorized-domain') {
-            avisar('Añade ' + location.hostname + ' en Firebase Console → Authentication → Settings → Authorized domains.');
-          } else if (code !== 'auth/popup-closed-by-user') {
-            avisar('No se pudo iniciar sesión con Google: ' + (err?.message || 'error desconocido'));
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
           }
-        } finally {
-          isSigningIn = false;
         }
-      },
-      async signOut() {
-        await signOut(auth);
-        cachedAccessToken = null;
-        avisar('Sesión de Google cerrada.');
-      },
-      getToken() {
-        return cachedAccessToken;
-      },
-    };
-  } catch (err) {
-    console.warn('Google Sign-In inicialización:', err);
-  }
-</script>
-</body>
+        return null;
+      }
+
+      function setAuthFlowTestCookie() {
+        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
+        // when the user does not have an auth token or their auth token needs to be reset.
+        // Making this cookie too long-lived allows the user to get into a state where they can't
+        // mint a new auth token.
+        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
+      }
+
+      /**
+       * Returns true if the test cookie is set, false otherwise.
+       */
+      function authFlowTestCookieIsSet() {
+        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
+      }
+
+      /**
+       * Returns the return_url query param as a URL if it has the same scheme and origin as this
+       * page, or null otherwise. The auth script only sends users here with a return url on the
+       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
+       * data: or blob:) is rejected.
+       */
+      function getSameOriginReturnUrl() {
+        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
+        if (!returnUrlStr) {
+          return null;
+        }
+        let returnUrl;
+        try {
+          returnUrl = new URL(returnUrlStr);
+        } catch (err) {
+          return null;
+        }
+        if (
+          returnUrl.protocol !== window.location.protocol ||
+          returnUrl.origin !== window.location.origin
+        ) {
+          return null;
+        }
+        return returnUrl;
+      }
+
+      /**
+       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
+       * new window, and it will be closed automatically when the page loads.
+       * Options:
+       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
+       *   the return url so the Lua auth script can set the test cookie
+       *   server-side (needed for Safari/iOS where document.cookie is blocked).
+       */
+      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
+        const returnUrl = getSameOriginReturnUrl();
+        if (!returnUrl) {
+          console.error('Return URL blocked: it must be on the same origin as this page');
+          return;
+        }
+
+        if (storageAccessGranted) {
+          returnUrl.searchParams.set('__storage_access_granted', '1');
+        }
+
+        if (autoClose) {
+          returnUrl.searchParams.set('__auto_close', '1');
+          const url = new URL(window.location.href);
+          url.searchParams.set('return_url', returnUrl.toString());
+          // Land on the cookie check page first, so the user can interact with it before proceeding
+          // to the return url where cookies can be set.
+          window.open(url.toString(), '_blank');
+          const hasAccess = await document.hasStorageAccess();
+          document.querySelector('#stepOne').classList.add('hidden');
+          if (!hasAccess) {
+            document.querySelector('#stepThree').classList.remove('hidden');
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.href = returnUrl.toString();
+        }
+      }
+
+      /**
+       * Grants the browser permission to set cookies. If successful, then it redirects to the
+       * return url.
+       */
+      async function grantStorageAccess() {
+        try {
+          await document.requestStorageAccess();
+          // Recent Safari/iOS versions block document.cookie entirely in
+          // cross-site iframes, even after requestStorageAccess(). Only
+          // server-side Set-Cookie headers work. Signal to the Lua auth script
+          // via query param so it can set the test cookie server-side.
+          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
+        } catch (err) {
+          console.log('error after button click: ', err);
+        }
+      }
+
+      /**
+       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
+       * If it can't, then it shows the error UI.
+       */
+      function verifyCanSetCookies() {
+        setAuthFlowTestCookie();
+        if (authFlowTestCookieIsSet()) {
+          // Check if we are on the auto-close flow, and if so show the interact button.
+          const returnUrl = getSameOriginReturnUrl();
+          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
+          if (autoClose) {
+            document.querySelector('#stepOne').classList.add('hidden');
+            document.querySelector('#stepTwo').classList.remove('hidden');
+          } else {
+            redirectToReturnUrl(false);
+            return;
+          }
+        }
+        // The cookie could not be set, so initiate the recovery flow.
+        document.querySelector('.logo').classList.add('hidden');
+        document.querySelector('.spinner').classList.add('hidden');
+        document.querySelector('#error-ui').classList.remove('hidden');
+      }
+
+      // Start the cookie verification process.
+      verifyCanSetCookies();
+    </script>
+  </body>
 </html>
