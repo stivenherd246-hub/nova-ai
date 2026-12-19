@@ -2034,23 +2034,47 @@ function tokenizeEs(text){
 function localRetrieveBM25(query,docs,topK=4){
   const qTok=Array.from(new Set(tokenizeEs(query)));
   if(!qTok.length||!docs.length)return [];
-  const dTok=docs.map(d=>tokenizeEs((d.title||'')+' '+(d.category||'')+' '+(d.content||'')));
-  const N=docs.length;
-  const avgLen=dTok.reduce((a,l)=>a+l.length,0)/Math.max(1,N);
+  const prepared=docs.map(doc=>{
+    const titleTokens=tokenizeEs(doc.title||'');
+    const categoryTokens=tokenizeEs(doc.category||'');
+    const bodyTokens=tokenizeEs(doc.content||'');
+    const allTokens=[...titleTokens,...categoryTokens,...bodyTokens];
+    return {doc,titleTokens,categoryTokens,bodyTokens,allTokens};
+  });
+  const N=prepared.length;
+  const avgLen=prepared.reduce((sum,item)=>sum+item.bodyTokens.length,0)/Math.max(1,N);
+  const queryText=String(query||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9ñ\\s]/g,' ').replace(/\\s+/g,' ').trim();
   const scored=[];
-  for(let i=0;i<N;i++){
-    const toks=dTok[i];if(!toks.length)continue;
-    const tf=new Map();for(const t of toks)tf.set(t,(tf.get(t)||0)+1);
+  for(const item of prepared){
+    const {doc,titleTokens,categoryTokens,bodyTokens,allTokens}=item;
+    if(!allTokens.length)continue;
+    const bodyTf=new Map(),titleTf=new Map(),categoryTf=new Map();
+    for(const term of bodyTokens)bodyTf.set(term,(bodyTf.get(term)||0)+1);
+    for(const term of titleTokens)titleTf.set(term,(titleTf.get(term)||0)+1);
+    for(const term of categoryTokens)categoryTf.set(term,(categoryTf.get(term)||0)+1);
     let score=0;
+    const matchedTerms=[];
     for(const term of qTok){
-      const f=tf.get(term)||0;if(!f)continue;
-      const df=dTok.filter(l=>l.includes(term)).length;
+      const bodyF=bodyTf.get(term)||0;
+      const titleF=titleTf.get(term)||0;
+      const categoryF=categoryTf.get(term)||0;
+      const weightedF=bodyF+titleF*2.8+categoryF*1.5;
+      if(!weightedF)continue;
+      matchedTerms.push(term);
+      const df=prepared.reduce((count,row)=>count+(row.allTokens.includes(term)?1:0),0);
       const idf=Math.log(1+(N-df+0.5)/(df+0.5));
-      score+=idf*((f*2.5)/(f+1.5*(0.25+0.75*(toks.length/(avgLen||1)))));
+      const lengthNorm=1.2*(0.25+0.75*(bodyTokens.length/(avgLen||1)));
+      score+=idf*((weightedF*2.0)/(weightedF+lengthNorm));
     }
-    if(score>0)scored.push({doc:docs[i],score});
+    if(!score)continue;
+    const coverage=matchedTerms.length/qTok.length;
+    score*=0.75+0.5*coverage;
+    const titleText=titleTokens.join(' ');
+    const bodyText=bodyTokens.join(' ');
+    if(queryText.length>=5&&(titleText.includes(queryText)||bodyText.includes(queryText)))score*=1.2;
+    scored.push({doc,score,matchedTerms,coverage});
   }
-  return scored.sort((a,b)=>b.score-a.score).slice(0,topK);
+  return scored.sort((a,b)=>b.score-a.score).slice(0,Math.max(1,Math.min(20,Number(topK)||4)));
 }
 function chunkClientText(filename,text,maxChars=900,overlap=130,maxChunks=80){
   const baseTitle=String(filename||'Documento').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'Documento';
