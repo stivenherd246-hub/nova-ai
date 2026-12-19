@@ -547,6 +547,52 @@ body.empty .stage-inner{
   gap:28px;
 }
 
+/* Broma visual: etiqueta arcoíris lateral */
+.nova-rainbow-prank{
+  position:fixed;
+  z-index:20;
+  right:clamp(14px,3vw,42px);
+  top:50%;
+  transform:translateY(-50%);
+  max-width:190px;
+  padding:13px 16px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:16px;
+  background:rgba(18,18,23,.78);
+  backdrop-filter:blur(12px);
+  color:transparent;
+  background-image:linear-gradient(90deg,#ff5b6e,#ffb84d,#f5ed55,#58dc8b,#58baff,#b58aff,#ff75c8);
+  background-size:250% 100%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:800;
+  letter-spacing:.02em;
+  text-align:center;
+  animation:nova-rainbow-flow 3.2s ease-in-out infinite,nova-prank-pop .8s cubic-bezier(.16,1,.3,1) both;
+  pointer-events:none;
+  filter:drop-shadow(0 0 12px rgba(181,138,255,.2));
+}
+@keyframes nova-rainbow-flow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes nova-prank-pop{
+  from{opacity:0;transform:translate3d(18px,-50%,0) scale(.94)}
+  to{opacity:1;transform:translate3d(0,-50%,0) scale(1)}
+}
+@media(max-width:700px){
+  .nova-rainbow-prank{right:10px;top:auto;bottom:104px;max-width:145px;padding:9px 11px;font-size:12px}
+  @keyframes nova-prank-pop{
+    from{opacity:0;transform:translate3d(12px,8px,0) scale(.94)}
+    to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .nova-rainbow-prank{animation:none!important}
+}
+
 /* Hero block (only visible when empty) */
 .hero{
   display:none;
@@ -1599,6 +1645,7 @@ body.dragging::after{
             <h1 id="hero-title">¿Qué quieres resolver ahora?</h1>
             <p>Tu espacio inteligente. Explora ideas, resuelve problemas y crea sin límites con NOVA AI.</p>
           </section>
+          <aside class="nova-rainbow-prank" aria-label="Broma de Isaell">ISAELL<br>🌈 MODO ARCOÍRIS ACTIVADO</aside>
 
           <!-- Thread (active chat only) -->
           <section id="thread" role="log" aria-live="polite" aria-relevant="additions text"></section>
