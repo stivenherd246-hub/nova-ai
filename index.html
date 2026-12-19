@@ -1671,11 +1671,27 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
   from{opacity:0;transform:translate3d(0,9px,0) scale(.975);filter:blur(2px)}
   to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
-/* Los bloques entran deslizando de derecha a izquierda, sin parpadeo */
-.ai-body .code-block,.ai-body .tbl-wrap,.ai-body blockquote,
-.ai-body pre,.ai-body img{
+/* Contenido enriquecido: entrada discreta; el código permanece completamente estático */
+.ai-body .tbl-wrap,.ai-body blockquote,.ai-body img{
   animation:nova-content-slide .24s cubic-bezier(.2,.75,.25,1) both;
   backface-visibility:hidden;
+}
+.ai-body .code-block,.ai-body .code-block pre,.ai-body .code-block code{
+  animation:none!important;
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
+  backface-visibility:visible;
+}
+.ai-body .code-block{
+  border:1px solid var(--hairline-2);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+.ai-body .code-block .code-head{
+  border-bottom:1px solid var(--hairline);
+  background:var(--surface-2);
 }
 @keyframes nova-content-slide{
   from{transform:translate3d(18px,0,0)}
