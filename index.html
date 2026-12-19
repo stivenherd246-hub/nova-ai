@@ -2043,7 +2043,7 @@ function localRetrieveBM25(query,docs,topK=4){
   });
   const N=prepared.length;
   const avgLen=prepared.reduce((sum,item)=>sum+item.bodyTokens.length,0)/Math.max(1,N);
-  const queryText=String(query||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9ñ\\s]/g,' ').replace(/\\s+/g,' ').trim();
+  const queryText=String(query||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ\s]/g,' ').replace(/\s+/g,' ').trim();
   const scored=[];
   for(const item of prepared){
     const {doc,titleTokens,categoryTokens,bodyTokens,allTokens}=item;
@@ -2439,7 +2439,7 @@ function renderBaseMd(src){
 const KW='and|as|assert|async|await|break|case|catch|class|const|continue|def|default|del|do|elif|else|enum|except|export|extends|finally|fn|for|from|function|global|if|implements|import|in|interface|is|lambda|let|match|new|nonlocal|not|of|or|package|pass|private|public|raise|return|static|struct|super|switch|this|throw|try|typeof|var|void|while|with|yield|True|False|None|true|false|null|undefined|self';
 function highlight(lang,code){
   lang=lang.toLowerCase();
-  const com=/^(py|python|sh|bash|shell|zsh|yaml|yml|ruby|rb|ps1|powershell|r)$/.test(lang)?'#.*':lang==='sql'?'--.*':/^(html|xml|código|)$/.test(lang)?'(?!)':'\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/';
+  const com=/^(py|python|sh|bash|shell|zsh|yaml|yml|ruby|rb|ps1|powershell|r)$/.test(lang)?'#.*':lang==='sql'?'--.*':/^(html|xml|código|)$/.test(lang)?'(?!)':'\\/\\/.*|\\/\\*[\s\\S]*?\\*\\/';
   const re=new RegExp('('+com+')|(&quot;(?:(?!&quot;)[^\\n])*&quot;|\'[^\'\\n]*\'|`[^`\\n]*`)|\\b('+KW+')\\b|\\b(\\d+(?:\\.\\d+)?)\\b','g');
   return code.replace(re,(t,c,s,k)=>c?'<span class="tk-com">'+c+'</span>':s?'<span class="tk-str">'+s+'</span>':k?'<span class="tk-kw">'+k+'</span>':'<span class="tk-num">'+t+'</span>');
 }
