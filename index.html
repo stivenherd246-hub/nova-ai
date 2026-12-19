@@ -3971,6 +3971,12 @@ updateSendButton();
                 }),
               });
             }
+            // Preserve the conversation the user is actively using.
+            // A delayed Firebase pull must never replace it with an older cloud snapshot.
+            const activeLocalChat = chats.find((c) => c.id === currentId) || null;
+            if (activeLocalChat) {
+              merged.set(safeDocId('c_' + activeLocalChat.id), activeLocalChat);
+            }
             chats = [...merged.values()].sort((a, b) => (b.id || 0) - (a.id || 0));
             saveChats();
             paintAll();
