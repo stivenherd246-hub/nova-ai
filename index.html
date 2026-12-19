@@ -1947,6 +1947,58 @@ aside.drawer{
   .starter:hover,#send-btn:hover:not(:disabled){transform:none!important}
 }
 
+
+/* ==========================================================================
+   MOBILE PERFORMANCE — reduce GPU work on phones and low-power devices
+   Keeps the mobile layout and visual identity while reducing costly effects.
+   ========================================================================== */
+@media (max-width:768px), (pointer:coarse) and (max-width:1024px){
+  /* Static ambient background: avoid repainting a large fixed blurred layer. */
+  body::before{
+    position:absolute!important;
+    inset:0!important;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(142,166,196,.10),transparent 48%),
+      radial-gradient(ellipse at 100% 90%,rgba(190,164,132,.045),transparent 38%)!important;
+  }
+  /* Glass blur is expensive on mobile GPUs; retain translucent surfaces. */
+  nav.rail,aside.drawer,aside.preview,header.bar,#composer,
+  dialog,.scrim,.modal-card{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  /* Replace large multi-layer shadows with lighter, simpler depth. */
+  .ai-body .code-block,#composer,aside.drawer,aside.preview,dialog{
+    box-shadow:0 2px 8px rgba(0,0,0,.10)!important;
+  }
+  /* Avoid repeated compositing while messages and controls update. */
+  .shell,.rail,.stage,.turn.a .ai-row,.turn.u .user-msg,
+  .ai-body .tbl-wrap,.ai-body blockquote,.ai-body img,
+  .starter,#send-btn,.rail-btn,.ib,.mini-ib,.tool-btn,
+  .btn,.code-copy,#composer,#prompt{
+    animation:none!important;
+    transition:none!important;
+    filter:none!important;
+  }
+  .turn.a .ai-row,.turn.u .user-msg,
+  .ai-body .tbl-wrap,.ai-body blockquote,.ai-body img{
+    transform:none!important;
+  }
+  #scroll-area{
+    contain:layout style;
+    overscroll-behavior-y:contain;
+  }
+  .code-block pre,.tbl-wrap{
+    overscroll-behavior:contain;
+  }
+}
+@media (max-width:420px){
+  /* Keep the composer and message content within narrow screens. */
+  .ai-body{min-width:0}
+  .ai-body img{max-width:100%;height:auto}
+  .ai-body table{font-size:12px}
+  .turn-actions{gap:5px}
+}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="empty">
