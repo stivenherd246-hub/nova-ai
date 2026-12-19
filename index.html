@@ -136,6 +136,32 @@ svg{display:block;flex:none}
   position:relative;
 }
 
+/* Entrada suave al abrir NOVA AI */
+.shell{
+  animation:nova-page-enter .65s cubic-bezier(.16,1,.3,1) both;
+}
+.rail{
+  animation:nova-rail-enter .6s cubic-bezier(.16,1,.3,1) both;
+}
+.stage{
+  animation:nova-stage-enter .7s cubic-bezier(.16,1,.3,1) .06s both;
+}
+@keyframes nova-page-enter{
+  from{opacity:0;transform:translateY(10px) scale(.995)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes nova-rail-enter{
+  from{opacity:0;transform:translateX(-12px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes nova-stage-enter{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .shell,.rail,.stage{animation:none!important}
+}
+
 /* Slim 60px Icon Rail (desktop) */
 nav.rail{
   width:var(--rail-w);
