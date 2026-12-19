@@ -1596,6 +1596,124 @@ body.dragging::after{
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
+
+/* NOVA motion system — polished micro-interactions across the interface */
+:root{
+  --nova-motion:cubic-bezier(.2,.8,.2,1);
+  --nova-spring:cubic-bezier(.16,1,.3,1);
+}
+/* Controles: respuesta rápida, sin rebotes exagerados */
+.rail-btn,.ib,.mini-ib,.tool-btn,.btn,.btn-top-auth,.model-chip-btn,
+.starter,.code-copy,.turn-actions button,.switch,#send-btn{
+  transition:
+    transform .28s var(--nova-spring),
+    background-color .24s ease,
+    border-color .24s ease,
+    color .24s ease,
+    opacity .24s ease,
+    filter .28s ease;
+}
+.rail-btn:hover,.ib:hover,.mini-ib:hover,.tool-btn:hover,
+.btn:hover,.btn-top-auth:hover,.model-chip-btn:hover,.code-copy:hover{
+  transform:translateY(-1px);
+}
+.rail-btn:active,.ib:active,.mini-ib:active,.tool-btn:active,
+.btn:active,.btn-top-auth:active,.model-chip-btn:active,
+.starter:active,.code-copy:active,#send-btn:active{
+  transform:scale(.96);
+}
+.rail-btn.active{animation:nova-control-settle .42s var(--nova-spring) both}
+@keyframes nova-control-settle{
+  0%{transform:scale(.92)}
+  65%{transform:scale(1.045)}
+  100%{transform:scale(1)}
+}
+/* Entrada escalonada de sugerencias */
+body.empty .starter{
+  animation:nova-starter-in .72s var(--nova-spring) both;
+}
+body.empty .starter:nth-child(1){animation-delay:.12s}
+body.empty .starter:nth-child(2){animation-delay:.19s}
+body.empty .starter:nth-child(3){animation-delay:.26s}
+body.empty .starter:nth-child(4){animation-delay:.33s}
+body.empty .starter:nth-child(5){animation-delay:.40s}
+@keyframes nova-starter-in{
+  from{opacity:0;transform:translate3d(0,12px,0) scale(.97);filter:blur(3px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+/* Composer: elevación discreta al escribir, sin halo */
+#composer{
+  transition:transform .38s var(--nova-spring),border-color .3s ease,background-color .3s ease;
+}
+#composer:focus-within{
+  transform:translateY(-2px);
+  border-color:var(--hairline-3);
+}
+#prompt{transition:opacity .2s ease}
+#send-btn{
+  transform:translateZ(0);
+  will-change:transform;
+}
+#send-btn:hover:not(:disabled){
+  opacity:1;
+  transform:translateY(-2px) scale(1.06);
+  filter:brightness(1.08);
+}
+#send-btn:active:not(:disabled){transform:scale(.91)}
+#send-btn svg{transition:transform .3s var(--nova-spring)}
+#send-btn:hover:not(:disabled) svg{transform:translateY(-1px)}
+/* Mensaje del usuario: entrada corta y limpia */
+.turn.u .user-msg{
+  transform-origin:bottom right;
+  animation:nova-user-enter .48s var(--nova-spring) both;
+}
+@keyframes nova-user-enter{
+  from{opacity:0;transform:translate3d(0,9px,0) scale(.975);filter:blur(2px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+/* Aparición suave de bloques enriquecidos de respuesta */
+.ai-body .code-block,.ai-body .tbl-wrap,.ai-body blockquote,
+.ai-body pre,.ai-body img{
+  animation:nova-content-reveal .55s var(--nova-spring) both;
+}
+@keyframes nova-content-reveal{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* Indicador de pensamiento más orgánico */
+.thinking-dots i{
+  animation:nova-thinking 1.35s ease-in-out infinite;
+}
+@keyframes nova-thinking{
+  0%,100%{opacity:.25;transform:translateY(0) scale(.82)}
+  45%{opacity:1;transform:translateY(-3px) scale(1.12)}
+}
+/* Paneles y diálogos: transiciones con movimiento contenido */
+aside.drawer,aside.preview,.scrim{
+  transition-duration:.34s;
+  transition-timing-function:var(--nova-spring);
+}
+dialog[open]{
+  animation:nova-dialog-in .38s var(--nova-spring) both;
+}
+@keyframes nova-dialog-in{
+  from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+/* Respeta la preferencia de accesibilidad del sistema */
+@media(prefers-reduced-motion:reduce){
+  .starter,.turn.u .user-msg,.ai-body .code-block,.ai-body .tbl-wrap,
+  .ai-body blockquote,.ai-body pre,.ai-body img,dialog[open],.rail-btn.active{
+    animation:none!important;
+  }
+  .rail-btn,.ib,.mini-ib,.tool-btn,.btn,.btn-top-auth,.model-chip-btn,
+  .starter,.code-copy,.turn-actions button,.switch,#send-btn,#composer,
+  #prompt,aside.drawer,aside.preview,.scrim{
+    transition:none!important;
+  }
+  #composer:focus-within{transform:none}
+}
+
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="empty">
