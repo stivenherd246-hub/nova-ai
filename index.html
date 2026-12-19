@@ -3010,7 +3010,7 @@ function paintHistory(){
 function paintAssistantBody(node,m,isStreaming){
   node.innerHTML=renderMarkdown(m.x||'');
   if(isStreaming&&!m.x){
-    node.innerHTML='<div class="thinking"><div class="thinking-dots"><i></i><i></i><i></i></div><span>Escribiendo con '+(m.model||'Qwen Instruct')+'…</span></div>';
+    node.innerHTML='<div class="thinking"><div class="thinking-dots"><i></i><i></i><i></i></div><span>NOVA está pensando…</span></div>';
   }
   if(Array.isArray(m.rag)&&m.rag.length){
     const strip=mk('div','cite-strip');
