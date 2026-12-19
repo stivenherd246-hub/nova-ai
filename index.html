@@ -2667,12 +2667,14 @@ async function generateForChat(c){
     const sc=$('scroll-area');
     const near=sc.scrollHeight-sc.scrollTop-sc.clientHeight<150;
     const now=performance.now();
-    if(force||now-lastPaint>=95){
+    // Actualización más frecuente para que el streaming se perciba fluido.
+    const paintInterval=25;
+    if(force||now-lastPaint>=paintInterval){
       lastPaint=now;clearTimeout(pend);
       paintAssistantBody(last,reply,activeAbort===ctl);
       if(near)scrollToBottom();
     }else if(!pend){
-      pend=setTimeout(()=>{pend=0;flush(true)},95-(now-lastPaint));
+      pend=setTimeout(()=>{pend=0;flush(true)},paintInterval-(now-lastPaint));
     }
   };
 
