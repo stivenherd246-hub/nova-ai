@@ -1970,6 +1970,7 @@ const DEFAULT_VISION_MODEL='qwen2.5vl:3b';
 /* State */
 let chats=[];
 let currentId=null;
+let appInteracted=false;
 let memories=[];
 let knowledgeDocs=[];
 let pendingFiles=[];
@@ -3008,6 +3009,7 @@ async function generateForChat(c){
 }
 
 function dispatchMessage(){
+  appInteracted=true;
   const text=$('prompt').value.trim();
   if(!text&&!pendingFiles.length)return;
   let c=currentChat();
@@ -3457,7 +3459,7 @@ function openPalette(){
 /* ============================================================================
    Event Wiring
    ============================================================================ */
-const newChat=()=>{stopStream();currentId=null;closeDrawer();paintAll();$('prompt').focus()};
+const newChat=()=>{appInteracted=true;stopStream();currentId=null;closeDrawer();paintAll();$('prompt').focus()};
 $('rail-home').onclick=newChat;
 $('rail-new').onclick=newChat;
 $('drawer-new').onclick=newChat;
@@ -3552,7 +3554,7 @@ addEventListener('keydown',e=>{
   (async()=>{try{
     const rec=await get('chats');if(!rec)return;
     const tl=+localStorage.getItem(KEY_CHATS+'_t')||0;
-    if(rec.t>tl){const parsed=JSON.parse(rec.v);if(Array.isArray(parsed)&&parsed.length){chats=parsed;paintAll()}}
+    if(rec.t>tl&&!appInteracted){const parsed=JSON.parse(rec.v);if(Array.isArray(parsed)&&parsed.length){chats=parsed;paintAll()}}
   }catch(e){}})();
 })();
 
