@@ -632,24 +632,6 @@ body:not(.empty) #thread{display:flex}
 }
 .ai-glyph .mk{width:17px;height:17px}
 .ai-body{flex:1;min-width:0;color:var(--ink-2)}
-.ai-body.is-streaming::after{
-  content:"";
-  display:inline-block;
-  width:2px;
-  height:1.05em;
-  margin-left:4px;
-  vertical-align:-.14em;
-  border-radius:2px;
-  background:var(--accent);
-  animation:nova-caret .85s steps(2,end) infinite;
-}
-@keyframes nova-caret{
-  0%,49%{opacity:1}
-  50%,100%{opacity:0}
-}
-@media(prefers-reduced-motion:reduce){
-  .ai-body.is-streaming::after{animation:none;opacity:1}
-}
 .ai-body > :first-child{margin-top:0}
 .ai-body > :last-child{margin-bottom:0}
 .ai-body p{margin:0 0 12px;line-height:1.7}
@@ -2535,7 +2517,6 @@ function paintHistory(){
    Thread Rendering & Message Lifecycle
    ============================================================================ */
 function paintAssistantBody(node,m,isStreaming){
-  node.classList.toggle('is-streaming',Boolean(isStreaming&&m.x));
   node.innerHTML=renderMarkdown(m.x||'');
   if(isStreaming&&!m.x){
     node.innerHTML='<div class="thinking"><div class="thinking-dots"><i></i><i></i><i></i></div><span>Escribiendo con '+(m.model||'Qwen Instruct')+'…</span></div>';
