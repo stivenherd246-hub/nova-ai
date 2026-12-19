@@ -724,7 +724,7 @@ body:not(.empty) #thread{display:flex}
 
 /* Entrada fluida de cada respuesta de NOVA */
 .turn.a .ai-row{
-  animation:nova-answer-enter .72s var(--ease) both;
+  animation:nova-answer-enter .22s var(--ease) both;
   transform-origin:top left;
 }
 @keyframes nova-answer-enter{
@@ -1606,12 +1606,12 @@ body.dragging::after{
 .rail-btn,.ib,.mini-ib,.tool-btn,.btn,.btn-top-auth,.model-chip-btn,
 .starter,.code-copy,.turn-actions button,.switch,#send-btn{
   transition:
-    transform .28s var(--nova-spring),
-    background-color .24s ease,
-    border-color .24s ease,
-    color .24s ease,
-    opacity .24s ease,
-    filter .28s ease;
+    transform .16s var(--nova-spring),
+    background-color .14s ease,
+    border-color .14s ease,
+    color .14s ease,
+    opacity .14s ease,
+    filter .16s ease;
 }
 .rail-btn:hover,.ib:hover,.mini-ib:hover,.tool-btn:hover,
 .btn:hover,.btn-top-auth:hover,.model-chip-btn:hover,.code-copy:hover{
@@ -1622,7 +1622,7 @@ body.dragging::after{
 .starter:active,.code-copy:active,#send-btn:active{
   transform:scale(.96);
 }
-.rail-btn.active{animation:nova-control-settle .42s var(--nova-spring) both}
+.rail-btn.active{animation:nova-control-settle .22s var(--nova-spring) both}
 @keyframes nova-control-settle{
   0%{transform:scale(.92)}
   65%{transform:scale(1.045)}
@@ -1630,7 +1630,7 @@ body.dragging::after{
 }
 /* Entrada escalonada de sugerencias */
 body.empty .starter{
-  animation:nova-starter-in .72s var(--nova-spring) both;
+  animation:nova-starter-in .28s var(--nova-spring) both;
 }
 body.empty .starter:nth-child(1){animation-delay:.12s}
 body.empty .starter:nth-child(2){animation-delay:.19s}
@@ -1643,7 +1643,7 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
 }
 /* Composer: elevación discreta al escribir, sin halo */
 #composer{
-  transition:transform .38s var(--nova-spring),border-color .3s ease,background-color .3s ease;
+  transition:transform .18s var(--nova-spring),border-color .16s ease,background-color .16s ease;
 }
 #composer:focus-within{
   transform:translateY(-2px);
@@ -1665,7 +1665,7 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
 /* Mensaje del usuario: entrada corta y limpia */
 .turn.u .user-msg{
   transform-origin:bottom right;
-  animation:nova-user-enter .48s var(--nova-spring) both;
+  animation:nova-user-enter .2s var(--nova-spring) both;
 }
 @keyframes nova-user-enter{
   from{opacity:0;transform:translate3d(0,9px,0) scale(.975);filter:blur(2px)}
@@ -1674,7 +1674,7 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
 /* Aparición suave de bloques enriquecidos de respuesta */
 .ai-body .code-block,.ai-body .tbl-wrap,.ai-body blockquote,
 .ai-body pre,.ai-body img{
-  animation:nova-content-reveal .55s var(--nova-spring) both;
+  animation:nova-content-reveal .16s var(--nova-spring) both;
 }
 @keyframes nova-content-reveal{
   from{opacity:0;transform:translateY(7px)}
@@ -1682,7 +1682,7 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
 }
 /* Indicador de pensamiento más orgánico */
 .thinking-dots i{
-  animation:nova-thinking 1.35s ease-in-out infinite;
+  animation:nova-thinking .9s ease-in-out infinite;
 }
 @keyframes nova-thinking{
   0%,100%{opacity:.25;transform:translateY(0) scale(.82)}
@@ -1690,11 +1690,11 @@ body.empty .starter:nth-child(5){animation-delay:.40s}
 }
 /* Paneles y diálogos: transiciones con movimiento contenido */
 aside.drawer,aside.preview,.scrim{
-  transition-duration:.34s;
+  transition-duration:.2s;
   transition-timing-function:var(--nova-spring);
 }
 dialog[open]{
-  animation:nova-dialog-in .38s var(--nova-spring) both;
+  animation:nova-dialog-in .2s var(--nova-spring) both;
 }
 @keyframes nova-dialog-in{
   from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}
