@@ -659,6 +659,19 @@ body:not(.empty) #thread{display:flex}
   align-items:flex-start;
   gap:14px;
 }
+
+/* Entrada fluida de cada respuesta de NOVA */
+.turn.a .ai-row{
+  animation:nova-answer-enter .9s cubic-bezier(.16,1,.3,1) both;
+  transform-origin:top left;
+}
+@keyframes nova-answer-enter{
+  from{opacity:0;transform:translate3d(0,14px,0) scale(.992);filter:blur(3px)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .turn.a .ai-row{animation:none!important}
+}
 .ai-glyph{
   width:28px;
   height:28px;
