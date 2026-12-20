@@ -1417,6 +1417,95 @@ dialog::backdrop{background:rgba(0,0,0,.64);backdrop-filter:blur(6px)}
 @media(max-width:700px){.plans-grid{grid-template-columns:1fr;padding:14px}.plan-card{padding:15px}.plan-desc{min-height:0}.plan-soon{padding-top:12px}.plans-intro{padding:17px 16px 2px}}
 
 
+/* NOVA Plans — acabado visual premium */
+#plans-dialog{
+  border:1px solid rgba(142,166,196,.22);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(142,166,196,.19),transparent 48%),
+    var(--canvas);
+  color:var(--ink);
+  box-shadow:0 34px 100px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.035);
+  scrollbar-width:thin;
+}
+#plans-dialog::backdrop{background:rgba(3,5,9,.72);backdrop-filter:blur(9px)}
+#plans-dialog .dlg-top{
+  position:sticky;top:0;z-index:3;
+  padding:13px 18px;
+  background:rgba(15,16,20,.82);
+  border-bottom:1px solid var(--hairline);
+  backdrop-filter:blur(18px);
+}
+#plans-dialog .dlg-top h3{font-size:12px;letter-spacing:.035em;color:var(--ink-3)}
+.plans-intro{padding:30px 28px 8px}
+.plans-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 11px;border:1px solid rgba(142,166,196,.22);
+  border-radius:999px;background:rgba(142,166,196,.08);
+  font-size:9px;letter-spacing:.19em;
+}
+.plans-kicker::before{content:'✦';font-size:12px;color:#c3d2e6}
+.plans-intro h2{margin:13px 0 8px;font-size:clamp(26px,4vw,34px);letter-spacing:-.045em}
+.plans-intro p{font-size:13px;line-height:1.65}
+.plans-grid{gap:15px;padding:24px 22px 18px;align-items:stretch}
+.plan-card{
+  padding:21px 19px 18px;
+  border-radius:18px;
+  border-color:var(--hairline-2);
+  background:linear-gradient(155deg,rgba(255,255,255,.035),transparent 42%),var(--surface);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+  transition:transform .22s var(--ease),border-color .22s ease,box-shadow .22s ease;
+}
+.plan-card:hover{transform:translateY(-4px);border-color:rgba(142,166,196,.42);box-shadow:0 18px 38px rgba(0,0,0,.22)}
+.plan-card.featured{
+  border-color:rgba(142,166,196,.72);
+  background:radial-gradient(ellipse at 50% 0%,rgba(142,166,196,.19),transparent 58%),linear-gradient(155deg,rgba(255,255,255,.045),transparent 45%),var(--surface);
+  box-shadow:0 14px 38px rgba(75,101,135,.13),inset 0 1px 0 rgba(195,210,230,.12);
+}
+.plan-card.featured:hover{border-color:rgba(195,210,230,.9);box-shadow:0 20px 44px rgba(75,101,135,.2)}
+.plan-tag{padding:5px 9px;letter-spacing:.075em;font-size:9px}
+.plan-card.featured .plan-tag{background:rgba(142,166,196,.2);border:1px solid rgba(142,166,196,.2)}
+.plan-name{margin:15px 0 5px;font-size:21px;letter-spacing:-.025em}
+.plan-price{font-size:34px;letter-spacing:-.055em}
+.plan-price small{font-size:11px}
+.plan-desc{min-height:48px;margin:9px 0 17px;font-size:12px;line-height:1.6}
+.plan-features{gap:11px;padding-top:16px}
+.plan-features li{gap:9px;font-size:11.5px;line-height:1.5}
+.plan-features li::before{
+  content:'✓';display:grid;place-items:center;flex:none;
+  width:16px;height:16px;margin-top:0;
+  border-radius:50%;background:rgba(52,211,153,.11);
+  color:var(--ok);font-size:9px;
+}
+.plan-card.featured .plan-features li::before{background:rgba(142,166,196,.15);color:#b8cce4}
+.plan-soon{padding-top:20px}
+.plan-soon button{
+  height:40px;border-radius:10px;font-size:12px;
+  letter-spacing:.01em;background:rgba(255,255,255,.035);
+}
+.plan-card.featured .plan-soon button{background:linear-gradient(135deg,#dce7f4,#9fb5d0);color:#10151d;box-shadow:0 5px 16px rgba(142,166,196,.18)}
+.plans-footnote{
+  margin:0 22px 20px;padding:12px 14px;
+  border:1px solid var(--hairline);border-radius:11px;
+  background:rgba(255,255,255,.025);font-size:10.5px;
+}
+@media(max-width:850px) and (min-width:701px){.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-card:last-child{grid-column:1/-1}}
+@media(max-width:700px){
+  #plans-dialog{width:calc(100vw - 18px);max-height:92dvh;border-radius:18px}
+  .plans-intro{padding:23px 17px 6px}
+  .plans-grid{grid-template-columns:1fr;gap:11px;padding:16px 13px}
+  .plan-card{padding:18px 17px}
+  .plan-desc{min-height:0}
+  .plan-soon{padding-top:16px}
+  .plans-footnote{margin:0 13px 15px}
+}
+@media(prefers-reduced-motion:reduce){.plan-card{transition:none}.plan-card:hover{transform:none}}
+[data-theme=light] #plans-dialog{background:radial-gradient(ellipse at 50% -12%,rgba(59,92,130,.12),transparent 48%),var(--canvas)}
+[data-theme=light] #plans-dialog .dlg-top{background:rgba(250,250,250,.88)}
+[data-theme=light] .plan-card{background:linear-gradient(155deg,rgba(9,9,11,.025),transparent 42%),var(--surface)}
+[data-theme=light] .plan-card.featured{background:radial-gradient(ellipse at 50% 0%,rgba(59,92,130,.12),transparent 58%),var(--surface)}
+[data-theme=light] .plans-footnote{background:rgba(9,9,11,.025)}
+ 
 /* 4. Command Palette */
 #palette-dialog{width:480px;padding:8px}
 #pal-input{
