@@ -3140,7 +3140,7 @@ async function requestQwen(history,callbacks,signal){
     body:JSON.stringify({
       model:activeModel,
       stream:Boolean(prefs.stream),
-      options:{temperature:prefs.temperature},
+      options:{temperature:prefs.temperature,num_ctx:8192},
       messages:ollamaMsgs,
     }),
     signal,
