@@ -653,6 +653,18 @@ body.empty .hero{display:flex}
 @media(prefers-reduced-motion:reduce){
   .hero h1{animation:none!important;will-change:auto}
 }
+/* Flotación sutil del bloque de bienvenida */
+.hero{
+  animation:nova-hero-float 6.4s ease-in-out infinite;
+}
+@keyframes nova-hero-float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-7px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{animation:none!important}
+}
+
 .hero p{
   margin:0;
   font-size:15px;
@@ -2190,6 +2202,29 @@ const LOGO_SVG='<svg class="mk" viewBox="14 14 172 172" aria-hidden="true"><path
 $('rail-home').innerHTML=LOGO_SVG;
 $('hero-logo').innerHTML=LOGO_SVG;
 $('auth-modal-logo').innerHTML=LOGO_SVG;
+
+// Cambia el saludo principal en cada visita, evitando repetir el anterior.
+const HERO_GREETINGS=[
+  '¿Qué quieres crear hoy?',
+  '¿Qué idea tienes en mente?',
+  '¿En qué te ayudo ahora?',
+  '¿Qué te gustaría descubrir?',
+  '¿Qué vamos a construir hoy?',
+  '¿Qué quieres resolver?',
+  '¿Listo para explorar una idea?',
+  '¿Qué tienes ganas de aprender?',
+  '¿Por dónde empezamos hoy?',
+  '¿Qué proyecto tienes en mente?'
+];
+const heroTitle=$('hero-title');
+if(heroTitle){
+  let previous='';
+  try{previous=sessionStorage.getItem('nova_last_hero_greeting')||'';}catch{}
+  const choices=HERO_GREETINGS.filter(g=>g!==previous);
+  const greeting=choices[Math.floor(Math.random()*choices.length)]||HERO_GREETINGS[0];
+  heroTitle.textContent=greeting;
+  try{sessionStorage.setItem('nova_last_hero_greeting',greeting);}catch{}
+}
 
 /* Storage Keys */
 const KEY_CHATS='nova_muestra';
