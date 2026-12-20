@@ -464,8 +464,8 @@ header.bar{
 }
 body.empty #chat-title,body.empty .bar-sep,body.empty #btn-export{display:none}
 
-.membership-top-btn{display:inline-flex;align-items:center;min-height:32px;padding:0 5px;border:0;border-radius:6px;background:transparent;color:var(--ink-3);font:600 12px var(--font-sans);white-space:nowrap;cursor:pointer;transition:color .16s ease,opacity .16s ease}
-.membership-top-btn:hover{color:var(--brand-tint);text-decoration:underline;text-underline-offset:4px}
+.membership-top-btn{display:inline-flex;align-items:center;min-height:32px;padding:0 5px;border:0;border-radius:6px;background:transparent;color:var(--brand-tint);font:700 12.5px var(--font-sans);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:color .16s ease,opacity .16s ease,transform .16s ease}
+.membership-top-btn:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;transform:translateY(-1px)}
 .membership-top-btn:focus-visible{outline:2px solid var(--brand-tint);outline-offset:3px}
 @media(max-width:768px){.membership-top-btn{font-size:11px;padding:0 3px;min-height:30px}}
 
@@ -2081,7 +2081,7 @@ aside.drawer{
         <span id="chat-title"></span>
       </div>
       <div class="bar-right">
-        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Ver membresías de NOVA AI" title="Conoce los planes de NOVA AI">Membresías</button>
+        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Ver planes de NOVA AI" title="Conoce los planes de NOVA AI">Ver planes</button>
         <button class="ib" id="btn-export" type="button" aria-label="Exportar conversación" title="Exportar Markdown" data-i="download"></button>
         <button class="ib mobile-menu" id="btn-mobile-settings" type="button" aria-label="Configuración" data-i="sliders"></button>
         <div id="top-auth-slot"></div>
