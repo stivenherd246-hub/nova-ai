@@ -2103,7 +2103,7 @@ aside.drawer{
         <span id="chat-title"></span>
       </div>
       <div class="bar-right">
-        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Ver membresías de NOVA AI" title="Descubre las membresías de NOVA AI"><span class="membership-top-mark" aria-hidden="true">✦</span><span class="membership-top-copy"><span class="membership-top-kicker">NOVA</span><span class="membership-top-label">Membresías</span></span><span class="membership-top-arrow" aria-hidden="true">↗</span></button><button class="model-chip-btn" id="btn-top-model" type="button" title="Configurar el modelo de NOVA AI" aria-label="Modelo activo: Qwen3 4B. Abrir configuración"><span class="model-chip-orbit" aria-hidden="true"><i></i></span><span class="model-chip-copy"><span class="model-chip-kicker">MOTOR DE IA</span><span class="model-chip-name" id="top-model-name">Qwen3 <b>4B</b></span></span><svg class="model-chip-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Explorar membresías de NOVA AI" title="Descubre Free, Medium y Premium"><span class="membership-top-emblem" aria-hidden="true"><span>✦</span></span><span class="membership-top-copy"><span class="membership-top-kicker">NOVA AI · PLANES</span><span class="membership-top-label">Ver membresías</span></span><span class="membership-top-arrow" aria-hidden="true">→</span></button>
         <button class="ib" id="btn-export" type="button" aria-label="Exportar conversación" title="Exportar Markdown" data-i="download"></button>
         <button class="ib mobile-menu" id="btn-mobile-settings" type="button" aria-label="Configuración" data-i="sliders"></button>
         <div id="top-auth-slot"></div>
@@ -3994,7 +3994,6 @@ $('pal-input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('pal-list'
 $('rail-theme').onclick=()=>{prefs.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';savePrefs();applyTheme()};
 $('rail-settings').onclick=()=>openSettingsDialog('Preferencias');
 $('btn-mobile-settings').onclick=()=>openSettingsDialog('Preferencias');
-$('btn-top-model').onclick=()=>openSettingsDialog('Conexión IA');
 $('btn-top-membership').onclick=()=>$('plans-dialog').showModal();
 $('rail-account').onclick=openAccountDialog;
 $('btn-export').onclick=exportCurrent;
