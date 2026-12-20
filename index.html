@@ -653,16 +653,17 @@ body.empty .hero{display:flex}
 @media(prefers-reduced-motion:reduce){
   .hero h1{animation:none!important;will-change:auto}
 }
-/* Flotación sutil del bloque de bienvenida */
-.hero{
-  animation:nova-hero-float 6.4s ease-in-out infinite;
+/* Solo levita la pregunta principal; el texto descriptivo permanece quieto. */
+.hero h1{
+  animation:nova-question-float 5.2s ease-in-out infinite;
+  will-change:transform;
 }
-@keyframes nova-hero-float{
+@keyframes nova-question-float{
   0%,100%{transform:translate3d(0,0,0)}
-  50%{transform:translate3d(0,-7px,0)}
+  50%{transform:translate3d(0,-6px,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero{animation:none!important}
+  .hero h1{animation:none!important;will-change:auto}
 }
 
 .hero p{
@@ -2205,16 +2206,108 @@ $('auth-modal-logo').innerHTML=LOGO_SVG;
 
 // Cambia el saludo principal en cada visita, evitando repetir el anterior.
 const HERO_GREETINGS=[
-  '¿Qué quieres crear hoy?',
-  '¿Qué idea tienes en mente?',
-  '¿En qué te ayudo ahora?',
-  '¿Qué te gustaría descubrir?',
-  '¿Qué vamos a construir hoy?',
-  '¿Qué quieres resolver?',
-  '¿Listo para explorar una idea?',
-  '¿Qué tienes ganas de aprender?',
-  '¿Por dónde empezamos hoy?',
-  '¿Qué proyecto tienes en mente?'
+  "¿Qué quieres crear hoy?",
+  "¿Qué idea tienes en mente?",
+  "¿En qué te ayudo ahora?",
+  "¿Qué te gustaría descubrir?",
+  "¿Qué vamos a construir hoy?",
+  "¿Qué quieres resolver?",
+  "¿Listo para explorar una idea?",
+  "¿Qué tienes ganas de aprender?",
+  "¿Por dónde empezamos hoy?",
+  "¿Qué proyecto tienes en mente?",
+  "¿Qué te gustaría hacer hoy?",
+  "¿Qué podemos imaginar juntos?",
+  "¿Qué necesitas sacar adelante?",
+  "¿Qué quieres investigar?",
+  "¿Qué te causa curiosidad?",
+  "¿Qué reto tienes hoy?",
+  "¿Qué quieres poner en marcha?",
+  "¿Qué podemos mejorar?",
+  "¿Qué te gustaría entender mejor?",
+  "¿Qué se te ocurrió?",
+  "¿Qué quieres diseñar?",
+  "¿Qué quieres programar?",
+  "¿Qué historia quieres explorar?",
+  "¿Qué problema resolvemos primero?",
+  "¿Qué tienes entre manos?",
+  "¿Qué te gustaría probar?",
+  "¿Qué quieres transformar en realidad?",
+  "¿Qué tema exploramos hoy?",
+  "¿Qué quieres planear?",
+  "¿Qué quieres aprender desde cero?",
+  "¿Qué podemos construir paso a paso?",
+  "¿Qué pregunta tienes hoy?",
+  "¿Qué te gustaría investigar a fondo?",
+  "¿Qué idea merece tomar forma?",
+  "¿Qué quieres poner a prueba?",
+  "¿Qué quieres analizar?",
+  "¿Qué te gustaría crear desde cero?",
+  "¿Qué proyecto comenzamos?",
+  "¿Qué quieres descubrir ahora?",
+  "¿Qué podemos hacer más sencillo?",
+  "¿Qué quieres resolver esta vez?",
+  "¿Qué te gustaría explorar primero?",
+  "¿Qué objetivo tienes en mente?",
+  "¿Qué quieres desarrollar?",
+  "¿Qué quieres organizar hoy?",
+  "¿Qué podemos aclarar?",
+  "¿Qué te gustaría automatizar?",
+  "¿Qué quieres escribir?",
+  "¿Qué quieres construir a tu manera?",
+  "¿Qué vamos a descubrir?",
+  "¿Qué quieres convertir en un proyecto?",
+  "¿Qué te gustaría mejorar hoy?",
+  "¿Qué idea trabajamos primero?",
+  "¿Qué quieres aprender haciendo?",
+  "¿Qué quieres imaginar?",
+  "¿Qué te gustaría solucionar?",
+  "¿Qué quieres llevar al siguiente nivel?",
+  "¿Qué te gustaría investigar ahora?",
+  "¿Qué quieres crear a tu estilo?",
+  "¿Qué tienes curiosidad por saber?",
+  "¿Qué hacemos realidad hoy?",
+  "¿Qué quieres comenzar?",
+  "¿Qué quieres comprender?",
+  "¿Qué quieres explorar a tu ritmo?",
+  "¿Qué proyecto te emociona empezar?",
+  "¿Qué podemos resolver juntos?",
+  "¿Qué quieres poner en práctica?",
+  "¿Qué te gustaría construir hoy?",
+  "¿Qué quieres descubrir por tu cuenta?",
+  "¿Qué idea convertimos en algo real?",
+  "¿Qué quieres preparar?",
+  "¿Qué quieres aprender hoy?",
+  "¿Qué podemos diseñar?",
+  "¿Qué te gustaría probar ahora?",
+  "¿Qué quieres investigar primero?",
+  "¿Qué desafío aceptamos hoy?",
+  "¿Qué te gustaría crear esta vez?",
+  "¿Qué quieres cambiar o mejorar?",
+  "¿Qué podemos planificar?",
+  "¿Qué quieres desarrollar desde cero?",
+  "¿Qué te gustaría saber?",
+  "¿Qué hacemos con esa idea?",
+  "¿Qué quieres explorar hoy?",
+  "¿Qué podemos poner en marcha?",
+  "¿Qué quieres resolver paso a paso?",
+  "¿Qué te gustaría descubrir por ti mismo?",
+  "¿Qué vamos a idear?",
+  "¿Qué quieres construir ahora?",
+  "¿Qué te gustaría aprender a hacer?",
+  "¿Qué idea traes hoy?",
+  "¿Qué quieres convertir en realidad?",
+  "¿Qué podemos investigar?",
+  "¿Qué te gustaría analizar primero?",
+  "¿Qué quieres crear a continuación?",
+  "¿Qué te gustaría resolver ahora mismo?",
+  "¿Qué proyecto ponemos en marcha?",
+  "¿Qué quieres entender hoy?",
+  "¿Qué podemos hacer diferente?",
+  "¿Qué quieres explorar a fondo?",
+  "¿Qué te gustaría diseñar hoy?",
+  "¿Qué te gustaría poner a prueba hoy?",
+  "¿Qué quieres lograr hoy?"
 ];
 const heroTitle=$('hero-title');
 if(heroTitle){
