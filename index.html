@@ -467,17 +467,29 @@ body.empty #chat-title,body.empty .bar-sep,body.empty #btn-export{display:none}
 .model-chip-btn{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  height:30px;
-  padding:0 10px;
-  border-radius:8px;
-  font-family:var(--font-mono);
-  font-size:11.5px;
-  color:var(--ink-3);
+  gap:10px;
+  min-height:38px;
+  padding:4px 11px 4px 9px;
+  border:1px solid var(--hairline-2);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+  color:var(--ink);
   white-space:nowrap;
-  transition:background .14s var(--ease),color .14s var(--ease);
+  text-align:left;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 12px rgba(0,0,0,.08);
+  transition:background .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease);
 }
-.model-chip-btn:hover{background:var(--accent-soft);color:var(--ink)}
+.model-chip-btn:hover{background:var(--surface-elev);border-color:var(--hairline-3);box-shadow:0 5px 18px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.06)}
+.model-chip-orbit{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,rgba(142,166,196,.2),rgba(142,166,196,.055));border:1px solid rgba(142,166,196,.24)}
+.model-chip-orbit i{width:7px;height:7px;border-radius:50%;background:#9eb6d3;box-shadow:0 0 0 4px rgba(142,166,196,.12),0 0 11px rgba(142,166,196,.55)}
+.model-chip-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2}
+.model-chip-kicker{font-family:var(--font-sans);font-size:8px;font-weight:700;letter-spacing:.13em;color:var(--ink-4)}
+.model-chip-name{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:-.015em;color:var(--ink-2)}
+.model-chip-name b{color:var(--ink);font-weight:800}
+.model-chip-chevron{width:13px;height:13px;stroke:var(--ink-4);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-left:1px}
+[data-theme=light] .model-chip-btn{background:linear-gradient(145deg,#fff,#f4f5f7)}
+[data-theme=light] .model-chip-orbit{background:linear-gradient(145deg,rgba(59,92,130,.13),rgba(59,92,130,.04))}
+[data-theme=light] .model-chip-orbit i{background:#58799e;box-shadow:0 0 0 4px rgba(59,92,130,.1)}
 
 .btn-top-auth{
   height:32px;
@@ -2091,7 +2103,7 @@ aside.drawer{
         <span id="chat-title"></span>
       </div>
       <div class="bar-right">
-        <button class="model-chip-btn" id="btn-top-model" type="button" title="Configurar Qwen Instruct">qwen3:4b-instruct</button>
+        <button class="model-chip-btn" id="btn-top-model" type="button" title="Configurar el modelo de NOVA AI" aria-label="Modelo activo: Qwen3 4B. Abrir configuración"><span class="model-chip-orbit" aria-hidden="true"><i></i></span><span class="model-chip-copy"><span class="model-chip-kicker">MOTOR DE IA</span><span class="model-chip-name" id="top-model-name">Qwen3 <b>4B</b></span></span><svg class="model-chip-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
         <button class="ib" id="btn-export" type="button" aria-label="Exportar conversación" title="Exportar Markdown" data-i="download"></button>
         <button class="ib mobile-menu" id="btn-mobile-settings" type="button" aria-label="Configuración" data-i="sliders"></button>
         <div id="top-auth-slot"></div>
@@ -2581,7 +2593,19 @@ if(sysDark.addEventListener)sysDark.addEventListener('change',()=>{if(prefs.them
 
 function syncModelLabels(){
   const m=(prefs.model||DEFAULT_MODEL).trim()||DEFAULT_MODEL;
-  $('btn-top-model').textContent=m;
+  const topName=$('top-model-name');
+  if(topName){
+    const compact=m.replace(/^qwen/i,'Qwen').replace(/[-_]?instruct$/i,'').replace(/:([0-9]+)b/i,' $1B').replace(/:latest$/i,'');
+    topName.textContent=compact;
+    const size=compact.match(/\b([0-9]+B)\b/i);
+    if(size){
+      topName.textContent='';
+      const label=document.createElement('span');label.textContent=compact.slice(0,size.index).trim();
+      const strong=document.createElement('b');strong.textContent=size[1].toUpperCase();
+      topName.append(label,document.createTextNode(' '),strong);
+    }
+  }
+  $('btn-top-model').title='Modelo activo: '+m+' · Abrir configuración';
   $('composer-model').textContent=m;
 }
 
