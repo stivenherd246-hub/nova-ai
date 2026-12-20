@@ -1397,6 +1397,36 @@ dialog::backdrop{background:rgba(0,0,0,.64);backdrop-filter:blur(6px)}
 .acct-actions{display:flex;flex-direction:column;gap:8px}
 .acct-actions .btn,.acct-actions .gsi-btn{width:100%}
 
+.acct-plan-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--hairline-2);border-radius:11px;background:var(--surface);text-align:left;transition:background .16s var(--ease),border-color .16s var(--ease)}
+.acct-plan-btn:hover{background:var(--surface-elev);border-color:var(--hairline-3)}
+.acct-plan-btn strong{display:block;font-size:13px;color:var(--ink)}
+.acct-plan-btn small{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3)}
+.acct-plan-btn .plan-arrow{font-size:18px;color:var(--ink-3)}
+#plans-dialog{width:min(920px,calc(100vw - 28px));max-width:920px;max-height:90dvh;padding:0;overflow:auto}
+#plans-dialog[open]{display:flex;flex-direction:column}
+.plans-intro{padding:20px 24px 4px;text-align:center}
+.plans-kicker{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-tint)}
+.plans-intro h2{margin:7px 0 6px;font:800 clamp(23px,4vw,30px)/1.15 var(--font-display);letter-spacing:-.04em}
+.plans-intro p{margin:0 auto;max-width:560px;color:var(--ink-3);font-size:13px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 20px 14px}
+.plan-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:18px 16px 16px;border:1px solid var(--hairline-2);border-radius:15px;background:var(--surface);text-align:left}
+.plan-card.featured{border-color:rgba(142,166,196,.62);background:linear-gradient(160deg,rgba(142,166,196,.12),var(--surface) 52%)}
+.plan-tag{align-self:flex-start;padding:4px 8px;border-radius:999px;background:var(--surface-elev);color:var(--ink-3);font-size:10px;font-weight:700;letter-spacing:.04em}
+.plan-card.featured .plan-tag{background:rgba(142,166,196,.18);color:var(--ink)}
+.plan-name{margin:12px 0 4px;font:700 19px var(--font-display)}
+.plan-price{font:800 29px/1.15 var(--font-display);letter-spacing:-.04em}
+.plan-price small{font:500 11px var(--font-sans);letter-spacing:0;color:var(--ink-3)}
+.plan-desc{min-height:38px;margin:8px 0 13px;color:var(--ink-3);font-size:12px;line-height:1.5}
+.plan-features{display:flex;flex-direction:column;gap:9px;margin:0;padding:13px 0 0;border-top:1px solid var(--hairline);list-style:none}
+.plan-features li{display:flex;gap:8px;color:var(--ink-2);font-size:11.5px;line-height:1.45}
+.plan-features li::before{content:'✓';color:var(--ok);font-weight:800}
+.plan-soon{margin-top:auto;padding-top:16px}
+.plan-soon button{width:100%;height:35px;border:1px solid var(--hairline-2);border-radius:9px;background:var(--surface-elev);color:var(--ink-3);font-size:11.5px;font-weight:700;cursor:not-allowed}
+.plan-card.featured .plan-soon button{background:var(--ink);color:var(--canvas);border-color:transparent}
+.plans-footnote{padding:0 22px 20px;text-align:center;color:var(--ink-4);font-size:11px;line-height:1.5}
+@media(max-width:700px){.plans-grid{grid-template-columns:1fr;padding:14px}.plan-card{padding:15px}.plan-desc{min-height:0}.plan-soon{padding-top:12px}.plans-intro{padding:17px 16px 2px}}
+
+
 /* 4. Command Palette */
 #palette-dialog{width:480px;padding:8px}
 #pal-input{
@@ -2154,6 +2184,63 @@ aside.drawer{
     <button class="ib" id="account-close" type="button" aria-label="Cerrar cuenta" data-i="x"></button>
   </div>
   <div class="acct-body" id="account-body"></div>
+</dialog>
+
+<!-- 4. NOVA Plans (preview only; billing is not enabled) -->
+<dialog id="plans-dialog" aria-label="Planes de NOVA AI">
+  <div class="dlg-top">
+    <h3>Planes de NOVA AI</h3>
+    <button class="ib" id="plans-close" type="button" aria-label="Cerrar planes" data-i="x"></button>
+  </div>
+  <div class="plans-intro">
+    <div class="plans-kicker">NOVA MEMBERSHIPS</div>
+    <h2>Elige cómo quieres usar NOVA</h2>
+    <p>Tres niveles pensados para distintas necesidades. Estos precios y beneficios son una propuesta inicial; todavía no hay pagos ni límites activados.</p>
+  </div>
+  <div class="plans-grid">
+    <section class="plan-card">
+      <span class="plan-tag">PARA EMPEZAR</span>
+      <h3 class="plan-name">Free</h3>
+      <div class="plan-price">Q0 <small>/ siempre</small></div>
+      <p class="plan-desc">Para conversar, resolver dudas y conocer NOVA AI.</p>
+      <ul class="plan-features">
+        <li>Acceso básico a NOVA AI</li>
+        <li>Uso diario con límites estándar</li>
+        <li>Historial de conversaciones</li>
+        <li>Funciones esenciales</li>
+      </ul>
+      <div class="plan-soon"><button type="button" disabled>Plan gratuito</button></div>
+    </section>
+    <section class="plan-card featured">
+      <span class="plan-tag">MÁS EQUILIBRADO</span>
+      <h3 class="plan-name">Medium</h3>
+      <div class="plan-price">Q39 <small>/ mes</small></div>
+      <p class="plan-desc">Para quienes usan NOVA con frecuencia durante la semana.</p>
+      <ul class="plan-features">
+        <li>Todo lo incluido en Free</li>
+        <li>Mayor cantidad de mensajes</li>
+        <li>Respuestas con prioridad</li>
+        <li>Más capacidad para archivos</li>
+        <li>Acceso ampliado a herramientas</li>
+      </ul>
+      <div class="plan-soon"><button type="button" disabled>Próximamente</button></div>
+    </section>
+    <section class="plan-card">
+      <span class="plan-tag">MÁXIMO ACCESO</span>
+      <h3 class="plan-name">Premium</h3>
+      <div class="plan-price">Q89 <small>/ mes</small></div>
+      <p class="plan-desc">Para trabajo intensivo, investigación y proyectos grandes.</p>
+      <ul class="plan-features">
+        <li>Todo lo incluido en Medium</li>
+        <li>Límites de uso más altos</li>
+        <li>Prioridad máxima de respuesta</li>
+        <li>Investigación web ampliada</li>
+        <li>Mayor capacidad de documentos y memoria</li>
+      </ul>
+      <div class="plan-soon"><button type="button" disabled>Próximamente</button></div>
+    </section>
+  </div>
+  <p class="plans-footnote">Los planes son una vista previa de desarrollo. Ningún usuario será cobrado y las funciones descritas no se habilitan por elegir un plan.</p>
 </dialog>
 
 <!-- 4. Command Palette -->
@@ -3791,6 +3878,15 @@ function openAccountDialog(){
   }
   body.append(syncLine);
 
+  const plansButton=mk('button','acct-plan-btn');
+  plansButton.type='button';
+  const planText=mk('span');
+  planText.append(mk('strong','','Planes de NOVA AI'),mk('small','','Free · Medium · Premium'));
+  planText.style.flex='1';
+  plansButton.append(planText,mk('span','plan-arrow','›'));
+  plansButton.onclick=()=>{$('plans-dialog').showModal()};
+  body.append(plansButton);
+
   const actions=mk('div','acct-actions');
   if(googleUser){
     const bData=mk('button','btn','Descargar mis datos (JSON)');bData.type='button';
@@ -3888,7 +3984,7 @@ $('rail-account').onclick=openAccountDialog;
 $('btn-export').onclick=exportCurrent;
 $('preview-close').onclick=()=>$('preview-panel').classList.remove('open');
 $('settings-close').onclick=()=>$('settings-dialog').close();
-$('account-close').onclick=()=>$('account-dialog').close();
+$('account-close').onclick=()=>$('account-dialog').close(); $('plans-close').onclick=()=>$('plans-dialog').close();
 $('send-btn').onclick=handleSend;
 $('prompt').oninput=()=>{autoSizePrompt();updateSendButton()};
 $('prompt').onkeydown=e=>{
