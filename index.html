@@ -2184,7 +2184,7 @@ aside.drawer{
           <section class="hero" aria-label="Bienvenida">
             <div class="hero-mark" id="hero-logo"></div>
             <h1 id="hero-title">¿Qué quieres resolver ahora?</h1>
-            <p>Tu espacio inteligente. Explora ideas, resuelve problemas y crea sin límites con NOVA AI.</p>
+            <p id="hero-sub">Tu espacio inteligente. Explora ideas, resuelve problemas y crea sin límites con NOVA AI.</p>
           </section>
 
           <!-- Thread (active chat only) -->
@@ -2593,6 +2593,60 @@ try{
 }catch(e){chats=[]}
 
 const savePrefs=()=>{try{localStorage.setItem(KEY_PREFS,JSON.stringify(prefs))}catch(e){}};
+
+/* NOVA_STUDIO_LIVE_CONFIG_V1 */
+const KEY_GLOBAL_PERSONA='nova_global_persona_v1';
+const STUDIO_PERSONALITY_PROMPTS={
+  default:'',
+  direct:'Responde de forma breve, directa y al grano, sin relleno ni introducciones innecesarias. Usa listas cortas solo cuando aporten claridad.',
+  teacher:'Actúa como una tutora paciente y didáctica. Explica paso a paso, con ejemplos sencillos y analogías claras.',
+  coder:'Actúa como una ingeniera de software senior. Prioriza código limpio, seguro, bien estructurado y explica brevemente las decisiones clave.',
+  creative:'Sé imaginativa, expresiva y original. Propón ángulos nuevos, ideas frescas y una redacción con estilo cuidado y natural.',
+  friendly:'Habla con calidez, naturalidad y buen trato, como una asistente amable y confiable, manteniendo siempre respuestas útiles y precisas.',
+  custom:'',
+};
+let globalPersonality={preset:'default',customPrompt:'',siteTitle:'',heroTitle:'',heroSubtitle:'',modelLabel:'',defaultLanguage:'',defaultTemperature:null};
+try{
+  const gp=JSON.parse(localStorage.getItem(KEY_GLOBAL_PERSONA)||'null');
+  if(gp&&typeof gp==='object')Object.assign(globalPersonality,gp);
+}catch(e){}
+function getStudioGlobalInstructions(){
+  const presetKey=typeof globalPersonality.preset==='string'?globalPersonality.preset:'default';
+  const presetPrompt=Object.prototype.hasOwnProperty.call(STUDIO_PERSONALITY_PROMPTS,presetKey)
+    ?STUDIO_PERSONALITY_PROMPTS[presetKey]
+    :'';
+  const customText=String(globalPersonality.customPrompt||'').trim();
+  const hasStudioOverride=(presetKey!=='default'&&Boolean(presetPrompt||presetKey==='custom'))||Boolean(customText);
+  if(hasStudioOverride){
+    return [presetPrompt,customText].filter(Boolean).join('\n\n');
+  }
+  return String(prefs.systemPrompt||'').trim();
+}
+function applyStudioGlobalConfig(){
+  if(globalPersonality.siteTitle&&String(globalPersonality.siteTitle).trim()){
+    document.title=String(globalPersonality.siteTitle).trim().slice(0,60);
+  }
+  const h1=document.getElementById('hero-title');
+  if(h1&&globalPersonality.heroTitle&&String(globalPersonality.heroTitle).trim()){
+    h1.textContent=String(globalPersonality.heroTitle).trim().slice(0,120);
+  }
+  const sub=document.getElementById('hero-sub')||document.querySelector('.hero p');
+  if(sub&&globalPersonality.heroSubtitle&&String(globalPersonality.heroSubtitle).trim()){
+    sub.textContent=String(globalPersonality.heroSubtitle).trim().slice(0,260);
+  }
+  if(typeof syncModelLabels==='function')syncModelLabels();
+  try{
+    const savedPrefs=JSON.parse(localStorage.getItem(KEY_PREFS)||'{}');
+    if(!savedPrefs.language&&(globalPersonality.defaultLanguage==='es'||globalPersonality.defaultLanguage==='en'||globalPersonality.defaultLanguage==='auto')){
+      prefs.language=globalPersonality.defaultLanguage;
+    }
+    if(savedPrefs.temperature==null&&typeof globalPersonality.defaultTemperature==='number'&&isFinite(globalPersonality.defaultTemperature)){
+      prefs.temperature=Math.max(0,Math.min(1.2,globalPersonality.defaultTemperature));
+    }
+  }catch(e){}
+}
+
+applyStudioGlobalConfig();
 const saveChats=()=>{if(!prefs.saveHistory)return;try{localStorage.setItem(KEY_CHATS,JSON.stringify(chats))}catch(e){}};
 const currentChat=()=>chats.find(c=>c.id===currentId)||null;
 const fmtBytes=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
@@ -2659,7 +2713,9 @@ function applyTheme(){
 if(sysDark.addEventListener)sysDark.addEventListener('change',()=>{if(prefs.theme==='system')applyTheme()});
 
 function syncModelLabels(){
-  const m=(prefs.model||DEFAULT_MODEL).trim()||DEFAULT_MODEL;
+  const customLabel=typeof globalPersonality==='object'&&globalPersonality?String(globalPersonality.modelLabel||'').trim().slice(0,60):'';
+  const baseDefault=typeof DEFAULT_MODEL==='string'?DEFAULT_MODEL:'qwen3:4b-instruct';
+  const m=customLabel||((prefs.model||baseDefault).trim()||baseDefault);
   const topName=$('top-model-name');
   if(topName){
     const compact=m.replace(/^qwen/i,'Qwen').replace(/[-_]?instruct$/i,'').replace(/:([0-9]+)b/i,' $1B').replace(/:latest$/i,'');
@@ -2672,8 +2728,10 @@ function syncModelLabels(){
       topName.append(label,document.createTextNode(' '),strong);
     }
   }
-  $('btn-top-model').title='Modelo activo: '+m+' · Abrir configuración';
-  $('composer-model').textContent=m;
+  const topBtn=$('btn-top-model');
+  if(topBtn)topBtn.title='Modelo activo: '+m+' · Abrir configuración';
+  const compEl=$('composer-model');
+  if(compEl)compEl.textContent=m;
 }
 
 /* ============================================================================
@@ -3060,7 +3118,7 @@ async function requestQwen(history,callbacks,signal){
 
   const sys=[
     'Eres NOVA AI, impulsada exclusivamente por Qwen. '+langRule,
-    prefs.systemPrompt.trim(),
+    getStudioGlobalInstructions(),
     prefs.protocol==='ollama'?memBlock+ragBlock:'',
   ].filter(Boolean).join('\n\n');
 
@@ -3075,7 +3133,7 @@ async function requestQwen(history,callbacks,signal){
         images:latestImages,
         userMemories:activeMems,
         knowledgeChunks:chunkPool.slice(0,250),
-        globalInstructions:prefs.systemPrompt.trim(),
+        globalInstructions:getStudioGlobalInstructions(),
         language:prefs.language,
         temperature:prefs.temperature,
         useWebSearch:Boolean(useWebSearch),
@@ -4163,6 +4221,7 @@ updateSendButton();
     getDocs,
     getFirestore,
     limit,
+    onSnapshot,
     orderBy,
     query,
     serverTimestamp,
@@ -4272,6 +4331,37 @@ updateSendButton();
 
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
+
+    /* NOVA_STUDIO_LIVE_CONFIG_V1 */
+    /* Live global config sync from Estudio (read-only for visitors) */
+    try {
+      const globalRef = doc(db, 'app_config', 'nova_personality');
+      onSnapshot(
+        globalRef,
+        (snap) => {
+          if (!snap.exists()) return;
+          const d = snap.data() || {};
+          globalPersonality = {
+            preset: typeof d.preset === 'string' ? d.preset : 'default',
+            customPrompt: typeof d.customPrompt === 'string' ? d.customPrompt : '',
+            siteTitle: typeof d.siteTitle === 'string' ? d.siteTitle : '',
+            heroTitle: typeof d.heroTitle === 'string' ? d.heroTitle : '',
+            heroSubtitle: typeof d.heroSubtitle === 'string' ? d.heroSubtitle : '',
+            modelLabel: typeof d.modelLabel === 'string' ? d.modelLabel : '',
+            defaultLanguage: typeof d.defaultLanguage === 'string' ? d.defaultLanguage : '',
+            defaultTemperature: typeof d.defaultTemperature === 'number' ? d.defaultTemperature : null,
+          };
+          try { localStorage.setItem(KEY_GLOBAL_PERSONA, JSON.stringify(globalPersonality)); } catch {}
+          if (typeof applyStudioGlobalConfig === 'function') applyStudioGlobalConfig();
+        },
+        (err) => {
+          handleFirestoreError(err, 'get', 'app_config/nova_personality', auth);
+        }
+      );
+    } catch (err) {
+      console.warn('No se pudo suscribir a la configuración global de Estudio:', err);
+    }
+
 
     const createCloudApi = (user) => {
       const uid = user.uid;
