@@ -464,19 +464,10 @@ header.bar{
 }
 body.empty #chat-title,body.empty .bar-sep,body.empty #btn-export{display:none}
 
-.membership-top-btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:5px 13px 5px 7px;border:1px solid rgba(142,166,196,.38);border-radius:14px;background:linear-gradient(125deg,rgba(142,166,196,.19),rgba(255,255,255,.045) 58%,rgba(142,166,196,.08));color:var(--ink);text-align:left;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 20px rgba(0,0,0,.13);transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
-.membership-top-btn:hover{transform:translateY(-1px);border-color:rgba(142,166,196,.68);background:linear-gradient(125deg,rgba(142,166,196,.25),rgba(255,255,255,.07) 58%,rgba(142,166,196,.12));box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.15)}
-.membership-top-emblem{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:10px;background:linear-gradient(145deg,rgba(178,201,230,.28),rgba(94,121,157,.12));border:1px solid rgba(178,201,230,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.12)}
-.membership-top-emblem span{font-size:17px;line-height:1;color:#c2d5ed;text-shadow:0 0 12px rgba(158,190,226,.65)}
-.membership-top-copy{display:flex;flex-direction:column;gap:2px;line-height:1.12}
-.membership-top-kicker{font-size:8px;font-weight:800;letter-spacing:.13em;color:var(--brand-tint)}
-.membership-top-label{font:750 12px var(--font-display);letter-spacing:-.02em;color:var(--ink)}
-.membership-top-arrow{font-size:16px;color:var(--brand-tint);margin-left:3px;transition:transform .18s var(--ease)}
-.membership-top-btn:hover .membership-top-arrow{transform:translateX(2px)}
-[data-theme=light] .membership-top-btn{background:linear-gradient(125deg,rgba(59,92,130,.12),#fff 62%,rgba(59,92,130,.06));border-color:rgba(59,92,130,.3);box-shadow:inset 0 1px 0 #fff,0 5px 18px rgba(9,9,11,.08)}
-[data-theme=light] .membership-top-emblem{background:linear-gradient(145deg,rgba(59,92,130,.16),rgba(59,92,130,.05));border-color:rgba(59,92,130,.22)}
-[data-theme=light] .membership-top-emblem span{color:#496b94}
-@media(max-width:768px){.membership-top-btn{min-height:36px;padding:4px 9px 4px 5px;gap:7px;border-radius:11px}.membership-top-emblem{width:26px;height:26px;border-radius:8px}.membership-top-kicker{font-size:7px}.membership-top-label{font-size:10.5px}.membership-top-arrow{font-size:14px}}
+.membership-top-btn{display:inline-flex;align-items:center;min-height:32px;padding:0 5px;border:0;border-radius:6px;background:transparent;color:var(--ink-3);font:600 12px var(--font-sans);white-space:nowrap;cursor:pointer;transition:color .16s ease,opacity .16s ease}
+.membership-top-btn:hover{color:var(--brand-tint);text-decoration:underline;text-underline-offset:4px}
+.membership-top-btn:focus-visible{outline:2px solid var(--brand-tint);outline-offset:3px}
+@media(max-width:768px){.membership-top-btn{font-size:11px;padding:0 3px;min-height:30px}}
 
 .btn-top-auth{
   height:32px;
@@ -2090,7 +2081,7 @@ aside.drawer{
         <span id="chat-title"></span>
       </div>
       <div class="bar-right">
-        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Explorar membresías de NOVA AI" title="Descubre Free, Medium y Premium"><span class="membership-top-emblem" aria-hidden="true"><span>✦</span></span><span class="membership-top-copy"><span class="membership-top-kicker">NOVA AI · PLANES</span><span class="membership-top-label">Ver membresías</span></span><span class="membership-top-arrow" aria-hidden="true">→</span></button>
+        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Ver membresías de NOVA AI" title="Conoce los planes de NOVA AI">Membresías</button>
         <button class="ib" id="btn-export" type="button" aria-label="Exportar conversación" title="Exportar Markdown" data-i="download"></button>
         <button class="ib mobile-menu" id="btn-mobile-settings" type="button" aria-label="Configuración" data-i="sliders"></button>
         <div id="top-auth-slot"></div>
