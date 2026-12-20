@@ -2487,7 +2487,8 @@ const KEY_CHATS='nova_muestra';
 const KEY_PREFS='nova_prefs_v4';
 const KEY_MEMORIES='nova_memories_v1';
 const KEY_DOCS='nova_docs_v1';
-const DEFAULT_ENDPOINT='http://localhost:11434';
+const DEFAULT_ENDPOINT='https://nova-ai-backend-qfx1.onrender.com';
+const DEFAULT_PROTOCOL='core';
 const DEFAULT_MODEL='qwen3:4b-instruct';
 const DEFAULT_VISION_MODEL='qwen2.5vl:3b';
 
@@ -2538,7 +2539,7 @@ Eres competente en programación, tecnología, matemáticas, ciencia y cultura g
 Mantén el contexto de la conversación, evita repetir información y no afirmes haber realizado acciones que realmente no hayas ejecutado.
 
 Tu objetivo es ofrecer respuestas útiles, confiables y de calidad, manteniendo siempre tu identidad como NOVA AI.`,
-  protocol:'ollama',     // ollama | core
+  protocol:DEFAULT_PROTOCOL, // core | ollama
   endpoint:DEFAULT_ENDPOINT,
   model:DEFAULT_MODEL,
   visionModel:DEFAULT_VISION_MODEL,
@@ -2548,12 +2549,16 @@ try{
   const saved=JSON.parse(localStorage.getItem(KEY_PREFS)||'{}');
   if(saved&&typeof saved==='object')Object.assign(prefs,saved);
 }catch(e){}
-/* Migrate legacy Render Gemini endpoint if ever present */
-if(typeof prefs.endpoint!=='string'||!prefs.endpoint.trim()||prefs.endpoint.includes('nova-ai-backend-qfx1.onrender.com')){
-  prefs.protocol='ollama';
+/* Migrate older local-Ollama defaults to the public NOVA CORE gateway.
+   Keep an explicitly configured non-default server and all Studio instructions. */
+const savedEndpoint=String(prefs.endpoint||'').trim();
+const isOldLocalDefault=/^https?:\/\/(localhost|127\.0\.0\.1):11434\/?$/i.test(savedEndpoint);
+const isLegacyRender=savedEndpoint.includes('nova-ai-backend-qfx1.onrender.com');
+if(!savedEndpoint||isLegacyRender||isOldLocalDefault){
+  prefs.protocol=DEFAULT_PROTOCOL;
   prefs.endpoint=DEFAULT_ENDPOINT;
 }
-if(prefs.protocol!=='ollama'&&prefs.protocol!=='core')prefs.protocol='ollama';
+if(prefs.protocol!=='ollama'&&prefs.protocol!=='core')prefs.protocol=DEFAULT_PROTOCOL;
 if(typeof prefs.model!=='string'||!prefs.model.trim()||/gemini/i.test(prefs.model)){
   prefs.model=DEFAULT_MODEL;
 }
