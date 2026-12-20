@@ -464,7 +464,7 @@ header.bar{
 }
 body.empty #chat-title,body.empty .bar-sep,body.empty #btn-export{display:none}
 
-.model-chip-btn{
+.membership-top-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:4px 10px 4px 7px;border:1px solid rgba(142,166,196,.28);border-radius:12px;background:linear-gradient(135deg,rgba(142,166,196,.13),rgba(255,255,255,.025) 72%);color:var(--ink);text-align:left;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 4px 14px rgba(0,0,0,.08);transition:background .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}\n.membership-top-btn:hover{background:linear-gradient(135deg,rgba(142,166,196,.2),var(--surface-elev));border-color:rgba(142,166,196,.48);box-shadow:0 6px 18px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.07)}\n.membership-top-mark{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(142,166,196,.15);border:1px solid rgba(142,166,196,.2);color:var(--brand-tint);font-size:15px}\n.membership-top-copy{display:flex;flex-direction:column;gap:1px;line-height:1.15}\n.membership-top-kicker{font-size:8px;font-weight:800;letter-spacing:.15em;color:var(--ink-4)}\n.membership-top-label{font:700 11.5px var(--font-display);letter-spacing:-.01em;color:var(--ink-2)}\n.membership-top-arrow{font-size:13px;color:var(--brand-tint);margin-left:1px}\n[data-theme=light] .membership-top-btn{background:linear-gradient(135deg,rgba(59,92,130,.09),#fff 78%)}\n.model-chip-btn{
   display:inline-flex;
   align-items:center;
   gap:10px;
@@ -2103,7 +2103,7 @@ aside.drawer{
         <span id="chat-title"></span>
       </div>
       <div class="bar-right">
-        <button class="model-chip-btn" id="btn-top-model" type="button" title="Configurar el modelo de NOVA AI" aria-label="Modelo activo: Qwen3 4B. Abrir configuración"><span class="model-chip-orbit" aria-hidden="true"><i></i></span><span class="model-chip-copy"><span class="model-chip-kicker">MOTOR DE IA</span><span class="model-chip-name" id="top-model-name">Qwen3 <b>4B</b></span></span><svg class="model-chip-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <button class="membership-top-btn" id="btn-top-membership" type="button" aria-label="Ver membresías de NOVA AI" title="Descubre las membresías de NOVA AI"><span class="membership-top-mark" aria-hidden="true">✦</span><span class="membership-top-copy"><span class="membership-top-kicker">NOVA</span><span class="membership-top-label">Membresías</span></span><span class="membership-top-arrow" aria-hidden="true">↗</span></button><button class="model-chip-btn" id="btn-top-model" type="button" title="Configurar el modelo de NOVA AI" aria-label="Modelo activo: Qwen3 4B. Abrir configuración"><span class="model-chip-orbit" aria-hidden="true"><i></i></span><span class="model-chip-copy"><span class="model-chip-kicker">MOTOR DE IA</span><span class="model-chip-name" id="top-model-name">Qwen3 <b>4B</b></span></span><svg class="model-chip-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
         <button class="ib" id="btn-export" type="button" aria-label="Exportar conversación" title="Exportar Markdown" data-i="download"></button>
         <button class="ib mobile-menu" id="btn-mobile-settings" type="button" aria-label="Configuración" data-i="sliders"></button>
         <div id="top-auth-slot"></div>
@@ -3902,15 +3902,6 @@ function openAccountDialog(){
   }
   body.append(syncLine);
 
-  const plansButton=mk('button','acct-plan-btn');
-  plansButton.type='button';
-  const planText=mk('span');
-  planText.append(mk('strong','','Planes de NOVA AI'),mk('small','','Free · Medium · Premium'));
-  planText.style.flex='1';
-  plansButton.append(planText,mk('span','plan-arrow','›'));
-  plansButton.onclick=()=>{$('plans-dialog').showModal()};
-  body.append(plansButton);
-
   const actions=mk('div','acct-actions');
   if(googleUser){
     const bData=mk('button','btn','Descargar mis datos (JSON)');bData.type='button';
@@ -4004,6 +3995,7 @@ $('rail-theme').onclick=()=>{prefs.theme=document.documentElement.dataset.theme=
 $('rail-settings').onclick=()=>openSettingsDialog('Preferencias');
 $('btn-mobile-settings').onclick=()=>openSettingsDialog('Preferencias');
 $('btn-top-model').onclick=()=>openSettingsDialog('Conexión IA');
+$('btn-top-membership').onclick=()=>$('plans-dialog').showModal();
 $('rail-account').onclick=openAccountDialog;
 $('btn-export').onclick=exportCurrent;
 $('preview-close').onclick=()=>$('preview-panel').classList.remove('open');
